@@ -1,0 +1,346 @@
+$desktop-breakpoint: 48rem;
+
+@mixin section-heading {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.015625rem;
+
+  @media (min-width: $desktop-breakpoint) {
+    font-size: 1.75rem;
+    line-height: 2.125rem;
+    letter-spacing: -0.025rem;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --surface: #fcfcfd;
+  --surface-container-low: #f4f6f5;
+  --on-surface: #181c1c;
+  --on-surface-variant: #3e4947;
+  --primary: #005c55;
+  --on-primary: #ffffff;
+  --footer-surface: #101414;
+  --footer-text: #e0e3e1;
+  --footer-text-muted: #bdc9c6;
+  --footer-primary: #80d5cb;
+  --footer-on-primary: #003733;
+  --footer-outline: #3e4947;
+  --gutter: 1rem;
+  --section-space: 2rem;
+  --display-size: 1.875rem;
+  --display-line: 2.25rem;
+  --display-tracking: -0.03125rem;
+
+  @media (min-width: $desktop-breakpoint) {
+    --gutter: 1.5rem;
+    --section-space: 3.5rem;
+    --display-size: 2.75rem;
+    --display-line: 3.125rem;
+    --display-tracking: -0.046875rem;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 400 0.9375rem / 1.5rem system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3, p, dl, dd {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.shell {
+  inline-size: 100%;
+  max-inline-size: 60rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.5rem;
+  inset-inline-start: var(--gutter);
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background: var(--primary);
+  color: var(--on-primary);
+
+  &:not(:focus) {
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.site-header {
+  padding-block: 0.75rem;
+
+  @media (min-width: $desktop-breakpoint) {
+    padding-block: 1.25rem;
+  }
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  border-radius: 0.25rem;
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.625rem;
+  letter-spacing: -0.00625rem;
+  text-decoration: none;
+  transition: color 120ms ease-out;
+
+  &:hover {
+    color: var(--primary);
+  }
+}
+
+.site-main {
+  flex: 1;
+  padding-block: var(--section-space);
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.intro-name {
+  font-size: 1rem;
+  font-weight: 500;
+
+  @media (min-width: $desktop-breakpoint) {
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+  }
+}
+
+h1 {
+  margin-block: 0.25rem;
+  font-size: var(--display-size);
+  line-height: var(--display-line);
+  letter-spacing: var(--display-tracking);
+  font-weight: 700;
+
+  @media (min-width: $desktop-breakpoint) {
+    margin-block: 0.5rem;
+  }
+}
+
+.intro-positioning {
+  max-inline-size: 48rem;
+  color: var(--on-surface-variant);
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+
+  @media (min-width: $desktop-breakpoint) {
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+  }
+}
+
+.intro-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--surface-container-low);
+
+  @media (min-width: $desktop-breakpoint) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-block-start: 2rem;
+    padding-inline: var(--gutter);
+  }
+
+  dt {
+    margin-block-end: 0.25rem;
+    color: var(--on-surface-variant);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    letter-spacing: 0.00625rem;
+  }
+
+  dd {
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .intro-stack {
+    color: var(--primary);
+    font: 500 0.8125rem / 1.125rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.5rem;
+    border-radius: 0.25rem;
+    color: var(--on-surface);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    text-decoration: none;
+    transition: color 120ms ease-out;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+}
+
+.home-description {
+  display: grid;
+  gap: var(--section-space);
+  margin-block-start: 2rem;
+
+  h2 {
+    margin-block-end: 1rem;
+    @include section-heading;
+  }
+
+  p {
+    max-inline-size: 65ch;
+    color: var(--on-surface-variant);
+
+    @media (min-width: $desktop-breakpoint) {
+      font-size: 1.0625rem;
+      line-height: 1.75rem;
+    }
+  }
+}
+
+.work-principles {
+  display: grid;
+  gap: 1.5rem;
+
+  @media (min-width: $desktop-breakpoint) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+  }
+
+  h3 {
+    margin-block-end: 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+  }
+}
+
+.site-footer {
+  padding-block: var(--section-space);
+  background: var(--footer-surface);
+  color: var(--footer-text);
+
+  h2 {
+    @include section-heading;
+  }
+
+  .profile-links a {
+    color: var(--footer-text-muted);
+
+    &:hover {
+      color: var(--footer-primary);
+    }
+
+    &:focus-visible {
+      outline-color: var(--footer-primary);
+    }
+
+    @media (min-width: $desktop-breakpoint) {
+      min-block-size: 2.75rem;
+    }
+  }
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  @media (min-width: $desktop-breakpoint) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  margin-block-start: 1rem;
+  padding-inline: var(--gutter);
+  border-radius: 0.375rem;
+  background: var(--footer-primary);
+  color: var(--footer-on-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: opacity 120ms ease-out;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:focus-visible {
+    outline-color: var(--footer-primary);
+  }
+}
+
+.footer-wordmark {
+  margin-block-start: 1.5rem;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 3.125rem;
+  letter-spacing: -0.046875rem;
+
+  @media (min-width: $desktop-breakpoint) {
+    margin-block-start: 2rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--footer-outline);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark, .contact-link, .profile-links a {
+    transition-duration: 0.01ms;
+  }
+}
