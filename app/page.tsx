@@ -1,18 +1,7 @@
 import type { Metadata } from "next";
-
-const email = "hi@mikel.dev";
-const profiles = [
-  { name: "LinkedIn", href: "https://es.linkedin.com/in/mikelarnaiz" },
-  { name: "GitHub", href: "https://github.com/MikelArnaiz" },
-];
-
-function ProfileLinks() {
-  return profiles.map(({ name, href }) => (
-    <a key={name} href={href}>
-      {name}
-    </a>
-  ));
-}
+import Link from "next/link";
+import { Header } from "../components/header";
+import { ProfileLinks } from "../components/profile-links";
 
 export const metadata: Metadata = {
   title: "Mikel Arnaiz | Senior Frontend Engineer",
@@ -24,14 +13,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
-      <header className="site-header shell">
-        <a className="wordmark" href="/" aria-current="page">
-          mikel.dev
-        </a>
-      </header>
+      <Header current="home" />
       <main className="site-main shell" id="main-content" tabIndex={-1}>
         <p className="intro-name">Mikel Arnaiz</p>
         <h1>Senior Frontend Engineer</h1>
@@ -39,6 +21,12 @@ export default function Home() {
           I build fast, reliable web products with a focus on frontend
           architecture, UI details, and developer experience.
         </p>
+
+        <div className="home-actions">
+          <Link className="primary-link" href="/about">
+            View CV
+          </Link>
+        </div>
 
         <dl className="intro-facts">
           <div>
@@ -110,22 +98,6 @@ export default function Home() {
           </section>
         </div>
       </main>
-      <footer className="site-footer">
-        <div className="shell">
-          <div className="footer-contact">
-            <div>
-              <h2>Reach out</h2>
-              <a className="contact-link" href={`mailto:${email}`}>
-                {email}
-              </a>
-            </div>
-            <nav className="profile-links" aria-label="Profiles">
-              <ProfileLinks />
-            </nav>
-          </div>
-          <p className="footer-wordmark">mikel.dev</p>
-        </div>
-      </footer>
     </>
   );
 }
