@@ -151,6 +151,22 @@ content-widths:
   desktop-padding: 24px
 ```
 
+## About & CV
+
+The page opens with **Mikel Arnaiz** as the display-sized `h1`, **Senior Frontend Engineer** as a bold paragraph at the responsive `h2` size, and the existing positioning line as an `h3`. The email action sits below the positioning line.
+
+| Element | Desktop | Mobile | Weight and color |
+| --- | --- | --- | --- |
+| Body copy in Summary, Skills, experience bullets, and Early Career | 16px (1rem) | 16px (1rem) | Regular with a 1.625 line-height (`leading-relaxed`) |
+| Section headings | 28px | 22px | 600, primary green (`#005C55` light, `#80D5CB` dark) |
+| Company names (`h3`) | 24px | 22px | 600, tight tracking, `on-surface` |
+| Job titles | 20px | 18px | 700, primary green (`#005C55` light, `#80D5CB` dark) |
+| Employment dates | 17px | 16px | 400, `on-surface-variant` (`#3E4947` light, `#BDC9C6` dark) |
+
+Use the system UI sans-serif stack throughout, including dates, with zero web font downloads. Section headings sit directly on the page surface without pill backgrounds. Section headings and job titles meet WCAG AAA text contrast in both color schemes.
+
+Summary, Skills, Experience, and Early Career each span the full width inside the 960px page container and remain single-column at every viewport. Leave 32px above each divider, 32px of top padding from the divider to its heading, and 24px below the heading. Stack the existing skill items in a definition list with a 0.75rem gap between entries, each starting with a bold label and colon. Stack the company name, job title, and dates above the job bullets, with 16px between the job header and its bullet list and 32px between job entries.
+
 ## Responsive Rules
 
 - **Navigation**: Desktop displays `mikel.dev` on the left and `Work`, `About & CV`, `Contact`, and the theme toggle on the right inside a borderless header. Mobile compacts to `mikel.dev`, `Work`, `About`, and the theme toggle.
