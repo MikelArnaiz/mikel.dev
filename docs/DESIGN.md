@@ -165,7 +165,7 @@ The page opens with **Mikel Arnaiz** as the display-sized `h1`, **Senior Fronten
 
 Use the system UI sans-serif stack throughout, including dates, with zero web font downloads. Section headings sit directly on the page surface without pill backgrounds. Section headings and job titles meet WCAG AAA text contrast in both color schemes.
 
-Summary, Skills, Experience, and Early Career each span the full width inside the 960px page container and remain single-column at every viewport. Leave 32px above each divider, 32px of top padding from the divider to its heading, and 24px below the heading. Stack the existing skill items in a definition list with a 0.75rem gap between entries, each starting with a bold label and colon. Stack the company name, job title, and dates above the job bullets, with 16px between the job header and its bullet list and 32px between job entries.
+Summary, Skills, Experience, and Early Career each span the full width inside the 960px page container and remain single-column at every viewport. Leave 32px above each divider, 32px of top padding from the divider to its heading, and 24px below the heading. Stack the existing skill items in a definition list with a 0.75rem gap between entries, each starting with a bold label that ends in a full stop. Stack the company name, job title, and dates above the job bullets, with 16px between the job header and its bullet list and 32px between job entries.
 
 ## Responsive Rules
 

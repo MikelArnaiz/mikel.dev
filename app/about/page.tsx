@@ -1,36 +1,14 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { Header } from "../../components/header";
 import {
   earlierExperience,
+  introduction,
   professionalExperience,
+  skills,
+  summary,
   type Role,
 } from "./experience";
-
-const skills = [
-  ["Languages & Frameworks", "TypeScript, JavaScript, React, Next.js, Node.js"],
-  ["State & APIs", "Redux, TanStack Query, RxJS, REST, GraphQL"],
-  ["UI & Design Systems", "HTML, CSS, SCSS, Tailwind, responsive design"],
-  [
-    "Testing & Quality",
-    "Playwright, Jest, React Testing Library, accessibility, A/B testing",
-  ],
-  [
-    "Web Performance & SEO",
-    "Core Web Vitals, Lighthouse, SSR, SSG, ISR",
-  ],
-  [
-    "Tooling & Observability",
-    "Turborepo, Turbopack, pnpm, GitHub Actions, Docker, Sentry, Datadog (RUM)",
-  ],
-  [
-    "AI-Assisted Development",
-    "Claude Code, Cursor, spec-driven workflows with AI agents",
-  ],
-  [
-    "Also worked with",
-    "Angular, React Native, Expo, Astro, D3, Mapbox",
-  ],
-] as const;
 
 export const metadata: Metadata = {
   title: "About & CV | Mikel Arnaiz",
@@ -62,10 +40,10 @@ function Experience({ roles }: { roles: readonly Role[] }) {
               <p className="cv-job-dates">
                 <time dateTime={start.dateTime}>{start.label}</time>
                 {" – "}
-                {end ? (
-                  <time dateTime={end.dateTime}>{end.label}</time>
+                {typeof end === "string" ? (
+                  end
                 ) : (
-                  "Present"
+                  <time dateTime={end.dateTime}>{end.label}</time>
                 )}
                 {location && ` · ${location}`}
               </p>
@@ -74,13 +52,13 @@ function Experience({ roles }: { roles: readonly Role[] }) {
             <ul>
               {achievements.map(({ label, text }) => (
                 <li key={label}>
-                  <strong>{label}</strong>. {text}
+                  <strong>{label}.</strong> {text}
                 </li>
               ))}
             </ul>
             {technologies && (
               <p className="cv-job-technologies">
-                <strong>Tech</strong> · {technologies}
+                <strong>Tech:</strong> {technologies}
               </p>
             )}
           </article>
@@ -96,45 +74,39 @@ export default function About() {
       <Header current="about" />
       <main className="site-main cv-main shell" id="main-content" tabIndex={-1}>
         <header className="cv-intro">
-          <h1>Mikel Arnaiz</h1>
-          <p className="cv-role">Senior Frontend Engineer</p>
-          <h3 className="cv-location">
-            TypeScript, React and Next.js · 10+ years · Spain (remote)
-          </h3>
-          <a className="cv-email" href="mailto:hi@mikel.dev">
-            hi@mikel.dev
-          </a>
+          <h1>{introduction.name}</h1>
+          <p className="cv-role">{introduction.title}</p>
+          <p className="cv-location">{introduction.details}</p>
+          <p>
+            {introduction.links.map(({ label, href }, index) => (
+              <Fragment key={href}>
+                {index > 0 && " · "}
+                <a className="cv-email" href={href}>
+                  {label}
+                </a>
+              </Fragment>
+            ))}
+          </p>
         </header>
 
         <section className="cv-section" aria-labelledby="summary-heading">
           <h2 id="summary-heading">Summary</h2>
           <div className="cv-summary">
-            <p>
-              I’m a Senior Frontend Engineer with 10+ years of experience building
-              consumer-facing web products and online marketplaces, working mainly
-              in TypeScript, React and Next.js.
-            </p>
-            <p>
-              I own customer-facing features from spec to production, improve
-              performance, and build shared tooling and monorepos. I work with AI
-              agents through spec-driven workflows, one verified milestone at a
-              time.
-            </p>
-            <p>
-              I’m looking for Senior Frontend or frontend-focused Full-Stack roles
-              where I can stay hands-on, help shape what we build and why, and
-              have an impact beyond my immediate team.
-            </p>
+            {summary.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
         </section>
 
         <section className="cv-section" aria-labelledby="skills-heading">
           <h2 id="skills-heading">Skills</h2>
           <dl className="cv-skills">
-            {skills.map(([label, tools]) => (
+            {skills.map(({ label, text }) => (
               <div key={label}>
-                <dt>{label}:</dt>{" "}
-                <dd>{tools}</dd>
+                <dt>
+                  <strong>{label}.</strong>
+                </dt>{" "}
+                <dd>{text}</dd>
               </div>
             ))}
           </dl>
@@ -150,7 +122,7 @@ export default function About() {
             className="cv-section"
             aria-labelledby="early-career-heading"
           >
-            <h2 id="early-career-heading">Early Career</h2>
+            <h2 id="early-career-heading">Early career</h2>
             <ul className="cv-earlier-experience">
               {earlierExperience.map(
                 ({ employer, title, years, description }) => (

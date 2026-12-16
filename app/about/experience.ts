@@ -1,9 +1,11 @@
+import { email } from "../../constants/contact";
+
 type Month = {
   label: string;
   dateTime: string;
 };
 
-type Achievement = {
+type LabelledItem = {
   label: string;
   text: string;
 };
@@ -12,10 +14,10 @@ export type Role = {
   employer: string;
   title: string;
   start: Month;
-  end?: Month;
+  end: Month | "present";
   location?: string;
   description?: string;
-  achievements: readonly Achievement[];
+  achievements: readonly LabelledItem[];
   technologies?: string;
 };
 
@@ -26,11 +28,64 @@ type EarlyRole = {
   description: string;
 };
 
+export const introduction = {
+  name: "Mikel Arnaiz",
+  title: "Senior Frontend Engineer",
+  details: "TypeScript, React and Next.js · 10+ years · Spain (remote)",
+  links: [
+    { label: email, href: `mailto:${email}` },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/mikelarnaiz" },
+    { label: "GitHub", href: "https://github.com/MikelArnaiz" },
+  ],
+};
+
+export const summary = [
+  "I'm a Senior Frontend Engineer with 10+ years of experience building consumer-facing web products and online marketplaces, working mainly in TypeScript, React and Next.js.",
+  "I own customer-facing features from spec to production, improve performance, and build shared tooling and monorepos. I work with AI agents through spec-driven workflows, one verified milestone at a time.",
+  "I'm looking for Senior Frontend or frontend-focused Full-Stack roles where I can stay hands-on, help shape what we build and why, and have an impact beyond my immediate team.",
+];
+
+export const skills: readonly LabelledItem[] = [
+  {
+    label: "Languages & Frameworks",
+    text: "TypeScript, JavaScript, React, Next.js, Node.js",
+  },
+  {
+    label: "State & APIs",
+    text: "Redux, TanStack Query, RxJS, REST, GraphQL, WebSockets (Pusher, PubNub)",
+  },
+  {
+    label: "UI & Design Systems",
+    text: "Semantic HTML, CSS, SCSS, Tailwind, Storybook, responsive design, internationalisation (i18next)",
+  },
+  {
+    label: "Testing & Quality",
+    text: "Playwright, Jest, React Testing Library, A/B testing",
+  },
+  {
+    label: "Web Performance & SEO",
+    text: "Core Web Vitals, Lighthouse, SSR, SSG, ISR",
+  },
+  {
+    label: "Tooling & Observability",
+    text: "Turborepo, Turbopack, pnpm, Changesets, GitHub Actions, Jenkins, Docker, Sentry, Datadog (RUM)",
+  },
+  {
+    label: "AI-Assisted Development",
+    text: "Claude Code, Cursor, spec-driven development",
+  },
+  {
+    label: "Also worked with",
+    text: "Angular, AngularJS, Astro, React Native, Expo, Ionic, D3, Mapbox, MongoDB, PHP, WordPress",
+  },
+];
+
 export const professionalExperience: readonly Role[] = [
   {
     employer: "Fever",
     title: "Senior Frontend Engineer",
     start: { label: "Jan 2026", dateTime: "2026-01" },
+    end: "present",
     location: "Remote",
     description:
       "Live-entertainment discovery and ticketing. I build TypeScript and Angular booking experiences for feverup.com and partner-branded websites.",
@@ -41,19 +96,27 @@ export const professionalExperience: readonly Role[] = [
       },
       {
         label: "Multi-event booking, 6,000+ transactions",
-        text: "Built the buyer-facing flow where the second event's availability depends on the first selection; one partner's tour-and-tasting bundle alone drove 6,000+ transactions by late October 2026. I shipped its Django API field through an AI-assisted workflow.",
+        text: "Built the buyer-facing flow where the second event's availability depends on the first selection; one partner's tour-and-tasting bundle alone drove 6,000+ transactions by October 2026.",
       },
       {
         label: "Booking pages ~2s sooner in the iOS app",
-        text: "Investigated slow loads in the app's webviews and proposed a readiness signal from the page to the app, building the web side.",
+        text: "Investigated slow loads in the app's webviews and proposed a readiness signal from the page to the app, building the Angular side; with the iOS team's change, pages appeared about 2s sooner on average over 5,081 production loads.",
       },
       {
         label: "Google Maps requests roughly halved",
         text: "Loaded the Maps SDK only as users neared the map, showing a server-rendered static map until then.",
       },
       {
+        label: "Lighthouse in CI",
+        text: "Added Lighthouse CI to the Jenkins pipeline with performance budgets and PR comments, then a reusable step auditing only the affected apps; ESLint's errors-only mode cut CI lint logs from about 1,547 lines to 55.",
+      },
+      {
         label: "Shared tooling",
         text: "A type-safe A/B testing module adopted by at least 5 other engineers, and the squad's Claude Code library, bringing together 10 tools from 6 colleagues.",
+      },
+      {
+        label: "Python and Django through AI agents",
+        text: "Shipped Python and Django changes through a spec-driven, AI-assisted workflow, reviewed with backend engineers: 10 merged PRs in 3 repositories, including the API field the multi-event booking needed.",
       },
     ],
     technologies:
@@ -64,7 +127,7 @@ export const professionalExperience: readonly Role[] = [
     title: "Senior Frontend Engineer",
     start: { label: "May 2021", dateTime: "2021-05" },
     end: { label: "Jul 2025", dateTime: "2025-07" },
-    location: "Amsterdam",
+    location: "Amsterdam, remote from 2022",
     description:
       "Europe's leading online-auction marketplace, with 10M+ monthly visitors. I worked on React, TypeScript and Next.js across the buyer journey.",
     achievements: [
@@ -73,20 +136,24 @@ export const professionalExperience: readonly Role[] = [
         text: "Moved the category and search pages to server-side rendering and consolidated filtering across search, category and collection pages, fixing hydration mismatches and layout shifts.",
       },
       {
+        label: "Bidding panel state model",
+        text: "Designed the type-safe state model for the auction product page's bidding panel: a typed union of 32 auction, bid and reserve-price states, so an unhandled state or missing data failed to compile instead of reaching bidders. Also added a fallback Pusher cluster for live bid updates.",
+      },
+      {
         label: "Monorepo: 21 repositories to 12",
         text: "Led the investigation and Turborepo proof of concept behind the Web Guild's monorepo; co-owned the shared SDK used by 16 frontend services and built its Changesets release and PR-preview workflows.",
       },
       {
         label: "Docker build step 53% faster",
-        text: "Led Turbopack adoption for Next.js apps.",
+        text: "Led Turbopack adoption for Next.js apps: the cw-pages Docker build step went from 2m 01s to 57s.",
       },
       {
         label: "Hydration errors made traceable",
-        text: "Led the evaluation of Sentry to replace Honeybadger and wrote the SaaS versus self-hosting business case with Legal, Platform and the CTO.",
+        text: "Led the Sentry evaluation to replace Honeybadger, including a hands-on trial with 4 frontend developers: Next.js hydration errors, about 15x the next most common error, became traceable to the exact markup difference. Wrote the SaaS vs self-hosting business case and worked it through with Legal, Platform, the CTO and the iOS and Android guilds.",
       },
       {
         label: "Experiments and testing",
-        text: "Built buyer-facing A/B tests, including sticky filters and wider grids for large screens, both kept as the default; proposed Playwright, adopted by the Web Guild over Cypress.",
+        text: "Built buyer-facing A/B tests, including sticky filters, wider grids of up to 6 columns for large screens and a redesigned seller section, each kept as the default; proposed Playwright, adopted by the Web Guild over Cypress, then by the QA team.",
       },
       {
         label: "Hiring and mentoring",
