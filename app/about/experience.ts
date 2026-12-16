@@ -120,7 +120,7 @@ export const professionalExperience: readonly Role[] = [
       },
     ],
     technologies:
-      "TypeScript, Angular, Astro, Jest, Playwright, Optimizely, Jenkins, Datadog, Claude Code, Cursor",
+      "TypeScript, Angular, Astro, SCSS, Jest, Playwright, Optimizely, Jenkins, Datadog, Claude Code, Cursor",
   },
   {
     employer: "Catawiki",
@@ -153,7 +153,7 @@ export const professionalExperience: readonly Role[] = [
       },
       {
         label: "Experiments and testing",
-        text: "Built buyer-facing A/B tests, including sticky filters, wider grids of up to 6 columns for large screens and a redesigned seller section, each kept as the default; proposed Playwright, adopted by the Web Guild over Cypress, then by the QA team.",
+        text: "Built buyer-facing A/B tests in React, HTML and CSS, including sticky filters, grids of up to 6 columns at new large-screen breakpoints and a redesigned seller section, each kept as the default; proposed Playwright, adopted by the Web Guild over Cypress, then by the QA team.",
       },
       {
         label: "Hiring and mentoring",
@@ -161,7 +161,7 @@ export const professionalExperience: readonly Role[] = [
       },
     ],
     technologies:
-      "TypeScript, React, Next.js, Redux Toolkit, React Query, Turborepo, Turbopack, Jest, React Testing Library, Playwright, Sentry, GitHub Actions, Docker",
+      "TypeScript, React, Next.js, SCSS Modules, Redux Toolkit, React Query, Turborepo, Turbopack, Jest, React Testing Library, Playwright, Sentry, GitHub Actions, Docker",
   },
   {
     employer: "Philips",
@@ -182,7 +182,7 @@ export const professionalExperience: readonly Role[] = [
       },
       {
         label: "Frontend alignment",
-        text: "Led adoption of an inner-source design system and organised regular frontend sessions across projects.",
+        text: "Moved components I had styled in CSS into an inner-source design system built with CSS-in-JS (Emotion, styled-components), led its adoption and organised regular frontend sessions across projects.",
       },
     ],
     technologies:
@@ -255,8 +255,8 @@ export const professionalExperience: readonly Role[] = [
         text: "The launch page for the concept car at the 2016 Geneva Motor Show.",
       },
       {
-        label: "Capitola website",
-        text: "A responsive WordPress theme that scored 100/100 on Google PageSpeed Insights, up from 54 and 14.",
+        label: "Capitola portfolio site",
+        text: "An image-heavy, responsive WordPress theme in HTML and CSS, with Cloudinary serving each device the best image size and format, such as WebP. It scored 100/100 on Google PageSpeed Insights, up from 54 and 14.",
       },
       {
         label: "Mentoring",
@@ -274,13 +274,14 @@ export const earlierExperience: readonly EarlyRole[] = [
     title: "JavaScript Developer",
     years: "2014–2015",
     description:
-      "Features and Protractor end-to-end tests for an AngularJS crowdfunding platform.",
+      "AngularJS development and Protractor end-to-end tests for the OnePlanetCrowd crowdfunding platform.",
   },
   {
     employer: "Grupo Versia",
     title: "PHP Web Developer",
     years: "2013–2014",
-    description: "Joomla platforms for clients including Eroski.",
+    description:
+      "Joomla platforms for clients including Eroski supermarkets chain.",
   },
   {
     employer: "Musala Soft",
