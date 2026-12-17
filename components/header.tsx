@@ -16,7 +16,10 @@ export function Header({ current }: { current: "home" | "about" }) {
           mikel.dev
         </Link>
         <nav className="site-nav" aria-label="Primary">
-          <Link href="/about" aria-current={current === "about" ? "page" : undefined}>
+          <Link
+            href="/about"
+            aria-current={current === "about" ? "page" : undefined}
+          >
             About<span className="site-nav-desktop"> &amp; CV</span>
           </Link>
           <a className="site-nav-desktop" href={`mailto:${email}`}>
