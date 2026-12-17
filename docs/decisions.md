@@ -31,3 +31,13 @@ The restricted sandbox blocked the local port used by Turbopack’s Sass worker.
 - [2](mikel-dev-spec.md#2-publish-about-and-the-html-cv) adds `/about` and **View CV**. [3](mikel-dev-spec.md#3-add-prettier) adds Prettier code formatting.
 - [5b](mikel-dev-spec.md#5b-add-the-theme-control-and-copy-email-feedback) adds the system-aware theme control and copy-email feedback. [5c](mikel-dev-spec.md#5c-add-browser-accessibility-and-link-checks) adds browser, accessibility, and link checks in CI.
 - [6a](mikel-dev-spec.md#6a-provide-and-approve-work-cases-in-a-release-preview) reviews the homepage proof point and case evidence. [6b](mikel-dev-spec.md#6b-publish-the-cases-navigation-and-metadata) publishes **View selected work**, the featured cases, and the remaining metadata assets. The two profile links are already present on Home.
+
+## Repository published early
+
+**Decided** 2026-12-18 · [Checkpoint 7a](mikel-dev-spec.md#7a-publish-the-repository)
+
+| Area | Decision |
+| --- | --- |
+| Timing | Publish the repository before the selected work ships, so the process (brief, spec, checkpoints and this log) is visible while the site is built. Add a starter README and the license now; [7a](mikel-dev-spec.md#7a-publish-the-repository) completes the README once CI and the cases exist. |
+| History | The history is a cleaned copy of the private working repository. Commits use my GitHub noreply address, and the Stitch design exports stay out, because their sample copy doesn't match my verified career history. The layout details they defined are inline in the [spec](mikel-dev-spec.md) and [Direction D](DESIGN.md). |
+| License | MIT for the code. The written content, including the CV and case studies, stays © Mikel Arnaiz. |

@@ -1,0 +1,40 @@
+# mikel.dev
+
+Source for [mikel.dev](https://mikel.dev), the portfolio of Mikel Arnaiz, Senior Frontend Engineer.
+
+The site is statically generated with the Next.js App Router, strict TypeScript and local SCSS. It loads no web fonts and no client-side analytics.
+
+## How this project is run
+
+Work moves through written documents, one reviewable step at a time:
+
+1. **[Brief](docs/mikel-dev-brief.md)**: goals, audiences and launch scope.
+2. **[Spec](docs/mikel-dev-spec.md)**: page requirements and milestones, each split into checkpoints with their own scope and verification steps.
+3. **[Design system](docs/DESIGN.md)**: Direction D, the design direction I chose from mockups made in Google's Stitch, written up as color, type, spacing, responsive and focus rules.
+4. **[Decisions log](docs/decisions.md)**: what each checkpoint implemented, where it adapted the design, scope changes, and the evidence each one was verified with.
+
+I implement each checkpoint with an AI coding agent, then review it against the spec's verification steps before the next checkpoint starts. The [portfolio guide](docs/portfolio-guide.md) sets the criteria the site is assessed against.
+
+## Status
+
+| Milestone | Status |
+| --- | --- |
+| 1. Live homepage | Done |
+| 2. About and HTML CV | Done |
+| 3. Code formatting (Prettier) | Next |
+| 4–7. Work pipeline, quality gates, case studies, profile rollout | Planned |
+
+## Run it locally
+
+Requires Node `24.24.0` (see [`.nvmrc`](.nvmrc)) and npm.
+
+```sh
+npm ci
+npm run dev        # http://localhost:3000
+npm run typecheck
+npm run build      # prerenders every page
+```
+
+## License
+
+The code is [MIT](LICENSE). The written content, including the CV and case studies, is © Mikel Arnaiz and not covered by the MIT license.
