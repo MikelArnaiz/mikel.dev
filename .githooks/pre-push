@@ -1,0 +1,52 @@
+#!/bin/sh
+# Refuse to push commits whose author or committer email isn't the allowed one.
+#
+# The allowed email defaults to the GitHub noreply address. Override it per
+# clone with: git config hooks.allowedEmail "you@example.com"
+#
+# Install once per clone (see README):
+#   printf '#!/bin/sh\nexec "$(git rev-parse --show-toplevel)/.githooks/pre-push" "$@"\n' > .git/hooks/pre-push
+#   chmod +x .git/hooks/pre-push
+
+remote="$1"
+allowed="$(git config hooks.allowedEmail || echo 'MikelArnaiz@users.noreply.github.com')"
+allowed_lc="$(printf '%s' "$allowed" | tr '[:upper:]' '[:lower:]')"
+zero="0000000000000000000000000000000000000000"
+status=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+	# Deleting a remote branch pushes no commits.
+	[ "$local_sha" = "$zero" ] && continue
+
+	if [ "$remote_sha" = "$zero" ]; then
+		# New remote branch: check every commit the remote doesn't have yet.
+		range="$local_sha --not --remotes=$remote"
+	else
+		range="$remote_sha..$local_sha"
+	fi
+
+	# shellcheck disable=SC2086 # $range holds several rev-list arguments.
+	bad="$(git log --format='%h %ae %ce %s' $range | while read -r sha author committer subject; do
+		a="$(printf '%s' "$author" | tr '[:upper:]' '[:lower:]')"
+		c="$(printf '%s' "$committer" | tr '[:upper:]' '[:lower:]')"
+		if [ "$a" != "$allowed_lc" ] || [ "$c" != "$allowed_lc" ]; then
+			printf '  %s  author %s, committer %s  %s\n' "$sha" "$author" "$committer" "$subject"
+		fi
+	done)"
+
+	if [ -n "$bad" ]; then
+		printf 'pre-push: %s has commits not authored and committed as %s:\n%s\n' "$local_ref" "$allowed" "$bad" >&2
+		status=1
+	fi
+done
+
+if [ "$status" -ne 0 ]; then
+	cat >&2 <<MSG
+
+Push refused. Set the right email with:
+  git config user.email "$allowed"
+then rewrite those commits, for example:
+  git rebase -r <base> --exec 'git commit --amend --no-edit --reset-author'
+MSG
+fi
+exit "$status"

@@ -35,6 +35,15 @@ npm run typecheck
 npm run build      # prerenders every page
 ```
 
+## Commit email check
+
+A versioned [`pre-push` hook](.githooks/pre-push) refuses to push commits whose author or committer email isn't my GitHub noreply address. Install it once per clone:
+
+```sh
+printf '#!/bin/sh\nexec "$(git rev-parse --show-toplevel)/.githooks/pre-push" "$@"\n' > .git/hooks/pre-push
+chmod +x .git/hooks/pre-push
+```
+
 ## License
 
 The code is [MIT](LICENSE). The written content, including the CV and case studies, is © Mikel Arnaiz and not covered by the MIT license.
