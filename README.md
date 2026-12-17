@@ -35,14 +35,12 @@ npm run typecheck
 npm run build      # prerenders every page
 ```
 
-## Commit email check
+## Git hooks
 
-A versioned [`pre-push` hook](.githooks/pre-push) refuses to push commits whose author or committer email isn't my GitHub noreply address. Install it once per clone:
+[husky](https://typicode.github.io/husky/) installs two hooks when you run `npm install`:
 
-```sh
-printf '#!/bin/sh\nexec "$(git rev-parse --show-toplevel)/.githooks/pre-push" "$@"\n' > .git/hooks/pre-push
-chmod +x .git/hooks/pre-push
-```
+- **[pre-commit](.husky/pre-commit)** runs [lint-staged](https://github.com/lint-staged/lint-staged), which formats the staged files with Prettier.
+- **[pre-push](.husky/pre-push)** refuses to push commits whose author or committer email isn't my GitHub noreply address.
 
 ## License
 
