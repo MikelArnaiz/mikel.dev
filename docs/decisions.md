@@ -41,3 +41,24 @@ The restricted sandbox blocked the local port used by Turbopack’s Sass worker.
 | Timing | Publish the repository before the selected work ships, so the process (brief, spec, checkpoints and this log) is visible while the site is built. Add a starter README and the license now; [7a](mikel-dev-spec.md#7a-publish-the-repository) completes the README once CI and the cases exist. |
 | History | The history is a cleaned copy of the private working repository. Commits use my GitHub noreply address, and the Stitch design exports stay out, because their sample copy doesn't match my verified career history. The layout details they defined are inline in the [spec](mikel-dev-spec.md) and [Direction D](DESIGN.md). |
 | License | MIT for the code. The written content, including the CV and case studies, stays © Mikel Arnaiz. |
+
+## 3 · Add Prettier
+
+[Checkpoint 3](mikel-dev-spec.md#3-add-prettier)
+
+| Area                | Decision and implementation                                                                                                                                                                                                                                                                                                                           |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prettier            | Pin Prettier `3.10.2` and keep its defaults with an empty config, so editors detect it. Ignore `package-lock.json`; Prettier already skips everything in `.gitignore`. Add `npm run format` and `npm run format:check`. [Config](../.prettierrc.json) · [Ignore file](../.prettierignore) · [Scripts](../package.json)                                |
+| Formatting          | Reformat the codebase in a separate change that contains only the output of `npm run format`. Once it's merged, `.git-blame-ignore-revs` can skip the reformatting without also hiding this setup.                                                                                                                                                    |
+| Pre-commit          | Follow Prettier's lint-staged option: husky `9.1.7` runs lint-staged `17.6.3`, which runs `prettier --write --ignore-unknown` on staged files. Set it up by hand rather than with `npx mrm@2 lint-staged`, which installs whatever versions are latest; the result is the same configuration with pinned versions. [Pre-commit](../.husky/pre-commit) |
+| Dependency versions | Pin exact versions that had been published for at least two weeks, which avoids installing a release in the window when a compromised package is usually caught.                                                                                                                                                                                      |
+| Hooks path          | husky sets `core.hooksPath` to `.husky/_` for this repository and installs the hooks on `npm install`. Global hooks configured elsewhere no longer run here, so the commit email check moves from a manually installed hook to [`.husky/pre-push`](../.husky/pre-push).                                                                               |
+
+### Review evidence
+
+Verified on 2026-12-18 on macOS with Node `22.22.0` and npm `10.9.4`. The project pins Node `24.24.0`; npm doesn't enforce `engines`, and the checks passed on Node 22.
+
+- From a clean clone, `npm ci` installed the hooks (`core.hooksPath` set to `.husky/_`), and `npm run typecheck` and `npm run build` passed. Next.js reported `/` and `/about` as static. `npm run format:check` lists the files that the formatting change reformats.
+- A deliberately misformatted file made `npm run format:check` fail with exit code 1, and `npm run format` fixed it.
+- Committing a misformatted file on a throwaway branch stored the formatted version, which shows the pre-commit hook works.
+- Through husky, the pre-push hook refused commits with a work email (exit code 1) and allowed the cleaned history (exit code 0).
