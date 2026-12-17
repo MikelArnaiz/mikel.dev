@@ -1,0 +1,2 @@
+# Generated and installed files are covered by .gitignore, which Prettier reads too.
+package-lock.json
