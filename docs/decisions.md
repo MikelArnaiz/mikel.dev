@@ -64,3 +64,19 @@ Verified on 2026-12-18 on macOS with Node `22.22.0` and npm `10.9.4`. The projec
 - Through husky, the pre-push hook refused commits with a work email (exit code 1) and allowed the cleaned history (exit code 0).
 - The formatting pull request changed whitespace and line breaks only, in 10 files. The built HTML for `/` and `/about` was identical before and after it, apart from build hashes, and `npm run format:check` passes on `main`.
 - With the ignore list, `git blame` attributes a reformatted line in `app/globals.scss` to the commit that wrote it, not to the formatting commit.
+
+## Git conventions
+
+**Decided** 2026-12-18
+
+| Area     | Decision and implementation                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Commits  | Enforce [Conventional Commits](https://www.conventionalcommits.org) with commitlint `21.3.0` and its conventional config, run by a husky `commit-msg` hook. Turn off the body and footer line-length limits: bodies keep each paragraph on one line, as GitHub writes squash messages, and five commits already on `main` break the 100-character limit. [Config](../commitlint.config.mjs) · [Hook](../.husky/commit-msg)                 |
+| Branches | Check branch names in the existing pre-push hook against [Conventional Branch 1.1.0](https://conventionalbranch.org): `<type>/<description>` with the spec's types, lowercase letters and numbers, hyphens between words and dots for versions. `main`, `master` and `develop` are exempt, as the spec's trunk branches. A pre-push check is enough, because a branch name only matters once it reaches GitHub. [Hook](../.husky/pre-push) |
+| Agents   | Write the conventions in [AGENTS.md](../AGENTS.md#git-conventions), so Codex and Claude get them right first instead of learning them from a rejected commit. The section sits outside the blocks that `next dev` regenerates.                                                                                                                                                                                                             |
+| Scope    | The hooks only run locally and can be skipped with `--no-verify`. Pull request titles, which become the squashed commits on `main`, aren't checked yet; a GitHub check on titles and branch names can follow.                                                                                                                                                                                                                              |
+
+### Review evidence
+
+- commitlint accepted `feat: add x` and `docs(readme): explain hooks`, rejected `Add stuff`, `feat:missing space` and `Fix: x`, and passes on every commit on `main`.
+- The pre-push hook accepted `feature/about-page`, `feat/x`, `release/v1.2.0`, `chore/upgrade-node-v20.11`, `claude/security-patch`, `main` and `develop`, and refused `Feature/Add`, `fix/header_bug`, `feature/new--login`, `release/v1.-2.0`, `feature/-x`, `release/v1.2.0.`, `unknown/task`, `feature/` and `wip`.
