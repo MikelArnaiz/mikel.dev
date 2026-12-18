@@ -80,3 +80,25 @@ Verified on 2026-12-18 on macOS with Node `22.22.0` and npm `10.9.4`. The projec
 
 - commitlint accepted `feat: add x` and `docs(readme): explain hooks`, rejected `Add stuff`, `feat:missing space` and `Fix: x`, and passes on every commit on `main`.
 - The pre-push hook accepted `feature/about-page`, `feat/x`, `release/v1.2.0`, `chore/upgrade-node-v20.11`, `claude/security-patch`, `main` and `develop`, and refused `Feature/Add`, `fix/header_bug`, `feature/new--login`, `release/v1.-2.0`, `feature/-x`, `release/v1.2.0.`, `unknown/task`, `feature/` and `wip`.
+
+## 4a · Build the case content schema and loader
+
+**Implementation commits** `1d4b23ef7bc916fa78d1dceca3a832b568d6752e` and `603e56a74cd41dc4751d5d0e333bc82a6785a209` · [Checkpoint 4a](mikel-dev-spec.md#4a-build-the-case-content-schema-and-loader)
+
+| Area                    | Decision and implementation                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Content format          | Use MDX for Markdown, fenced code and future React component support. Parse YAML frontmatter with `remark-frontmatter` and `yaml`, and compile MDX syntax with `@mdx-js/mdx`. Pin all direct dependencies to exact versions released more than two weeks ago. [Dependencies](../package.json)                                                                                                                      |
+| Metadata and evidence   | Use strict Zod objects and a discriminated outcome union. Require baseline, measurement scope and evidence source on every quantitative outcome. The body supplies five required sections for context, contribution, tradeoffs, outcome and reflection, with success criteria in context. [Schema](../lib/work/schema.mts) · [Content contract](case-content.md)                                                   |
+| Collection and ordering | Load the direct `.mdx` files in `content/work/`. Require canonical unique slugs and a positive editorial order, with ties sorted by slug. Return validated metadata, the authored MDX body and exact slug lookup. Keep the two marked fictional samples in `content/samples/` for explicit fixture loading. [Loader](../lib/work/loader.mts)                                                                       |
+| Build and tests         | Validate the entire published collection from Next.js's production-build phase, including when `next build` is run directly. Use Node 24's native TypeScript execution for the `.mts` loader and Node test runner, included in the existing strict TypeScript configuration. [Build configuration](../next.config.mjs) · [Loader tests](../lib/work/loader.test.mts) · [Schema tests](../lib/work/schema.test.mts) |
+
+### Review evidence
+
+Verified on 2026-12-18 on macOS with Node `24.24.0` and npm `11.21.3`.
+
+- `npm ci` installed from the committed lockfile and reported zero vulnerabilities. The existing `@parcel/watcher` install-script warning was non-blocking.
+- `npm test` passed all 14 tests, covering both outcome kinds, both fixtures, deterministic order and lookup, published collection isolation, missing and malformed frontmatter, missing fields, invalid and duplicate slugs, incomplete quantitative evidence, article structure, MDX syntax and source preservation.
+- For a controlled failure, copied the quantitative sample to `content/work/temporary-invalid.mdx` and removed `outcome.measurementScope`. `npm run build` exited with code 1 before compiling. Its diagnostic included `content/work/temporary-invalid.mdx: outcome.measurementScope: Invalid input: expected string, received undefined`.
+- Removed the temporary source and ran `npm test`, `npm run typecheck`, `npm run format:check` and `npm run build` successfully. Next.js prerendered `/` and `/about`. The generated app output contains neither preview slug, and the published directory contains only its `.gitkeep`.
+
+The [content contract](case-content.md) and two schema-valid samples are ready for review before checkpoint 4b.

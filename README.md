@@ -17,12 +17,13 @@ I implement each checkpoint with an AI coding agent, then review it against the 
 
 ## Status
 
-| Milestone                                                        | Status  |
-| ---------------------------------------------------------------- | ------- |
-| 1. Live homepage                                                 | Done    |
-| 2. About and HTML CV                                             | Done    |
-| 3. Code formatting (Prettier)                                    | Done    |
-| 4–7. Work pipeline, quality gates, case studies, profile rollout | Planned |
+| Milestone                                                          | Status  |
+| ------------------------------------------------------------------ | ------- |
+| 1. Live homepage                                                   | Done    |
+| 2. About and HTML CV                                               | Done    |
+| 3. Code formatting (Prettier)                                      | Done    |
+| 4a. Case-study content schema and loader                           | Review  |
+| 4b–7. Work templates, quality gates, case studies, profile rollout | Planned |
 
 ## Run it locally
 
@@ -31,9 +32,12 @@ Requires Node `24.24.0` (see [`.nvmrc`](.nvmrc)) and npm.
 ```sh
 npm ci
 npm run dev        # http://localhost:3000
+npm test           # case-study schema and loader
 npm run typecheck
 npm run build      # prerenders every page
 ```
+
+See the [case-study content contract](docs/case-content.md) for MDX frontmatter, required article sections, sample content and build validation.
 
 ## Git hooks
 
