@@ -1,0 +1,44 @@
+---
+slug: preview-request-deduplication
+order: 1
+title: "Preview content: request deduplication"
+employer: Fictional project
+role: Example frontend engineer
+summary: A fictional catalogue reuses pending requests when multiple components need the same data.
+outcome:
+  kind: quantitative
+  label: 40% fewer requests (fictional)
+  baseline: 10 requests before the change, compared with 6 after it
+  measurementScope: One scripted catalogue visit with an empty browser cache
+  evidenceSource: Invented request counts for schema and template review
+beneficiary: People browsing a fictional product catalogue
+tags:
+  - TypeScript
+  - React
+  - Developer experience
+metadataDescription: Preview content for a fictional request deduplication case study.
+---
+
+## Context and problem
+
+**Preview content.** In this fictional example, several catalogue components fetch identical resources during the first visit. The success criterion is a lower request count with equivalent catalogue data.
+
+## Contribution
+
+The example frontend engineer designed the shared request layer. The fictional team reviewed the error handling and tested callers.
+
+## Technical approach and tradeoffs
+
+Share pending requests by resource key. A page-level data provider would also reduce duplicate calls, but it would couple unrelated consumers to a shared component hierarchy.
+
+```ts
+const pending = new Map<string, Promise<Response>>();
+```
+
+## Outcome and evidence
+
+The invented counts would represent a reduction from 10 requests to 6 over one scripted visit. They illustrate the evidence fields used by the template.
+
+## Reflection
+
+Before a real rollout, the example engineer would measure failures, retries and navigation behavior in addition to the request count.
