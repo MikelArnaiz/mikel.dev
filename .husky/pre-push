@@ -4,9 +4,7 @@
 # The allowed email defaults to the GitHub noreply address. Override it per
 # clone with: git config hooks.allowedEmail "you@example.com"
 #
-# Install once per clone (see README):
-#   printf '#!/bin/sh\nexec "$(git rev-parse --show-toplevel)/.githooks/pre-push" "$@"\n' > .git/hooks/pre-push
-#   chmod +x .git/hooks/pre-push
+# husky installs this hook on npm install (the "prepare" script).
 
 remote="$1"
 allowed="$(git config hooks.allowedEmail || echo 'MikelArnaiz@users.noreply.github.com')"
