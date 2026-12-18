@@ -46,10 +46,21 @@ test("loads both MDX samples with validated metadata and body", async () => {
   assert.ok(quantitative.body.includes("```ts"));
   assert.equal(qualitative.outcome.kind, "qualitative");
   assert.ok(qualitative.body.includes("<aside>"));
-  assert.ok(qualitative.body.startsWith("## Context and problem"));
+  assert.ok(qualitative.body.trimStart().startsWith("## Context and problem"));
   assert.equal(collection.getBySlug(qualitative.slug), qualitative);
   assert.equal(collection.getBySlug("unknown-case"), undefined);
   assert.equal(collection.getBySlug("Preview-form-feedback"), undefined);
+});
+
+test("preserves the article source and accepts CRLF and a UTF-8 BOM", async (t) => {
+  const source = qualitativeSource.replace(/\n/g, "\r\n");
+  const closingDelimiter = source.indexOf("\r\n---\r\n", 3) + "\r\n---".length;
+  const directory = await createCollection(t, {
+    "windows.mdx": `\uFEFF${source}`,
+  });
+
+  const { cases } = await loadCaseCollection(directory);
+  assert.equal(cases[0].body, source.slice(closingDelimiter));
 });
 
 test("orders cases by order then slug, independently of filename", async (t) => {

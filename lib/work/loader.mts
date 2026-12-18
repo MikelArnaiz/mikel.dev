@@ -12,7 +12,8 @@ type CaseCollection = {
   getBySlug: (slug: string) => CaseStudy | undefined;
 };
 
-const processor = createProcessor({ remarkPlugins: [remarkFrontmatter] });
+const mdxOptions = { remarkPlugins: [remarkFrontmatter] };
+const processor = createProcessor(mdxOptions);
 
 const requiredSections = [
   "Context and problem",
@@ -98,10 +99,10 @@ function parseCase(source: string, path: string): CaseStudy {
     throw new Error("frontmatter: could not locate the closing delimiter");
   }
 
-  const body = file.value.slice(endOffset).trim();
+  const body = file.value.slice(endOffset);
   try {
     // Compile the source to catch MDX errors without executing its JavaScript.
-    compileSync(file, { remarkPlugins: [remarkFrontmatter] });
+    compileSync(file, mdxOptions);
   } catch (error) {
     throw new Error(`body (MDX): ${error}`, { cause: error });
   }
