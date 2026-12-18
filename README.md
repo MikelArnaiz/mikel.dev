@@ -37,10 +37,13 @@ npm run build      # prerenders every page
 
 ## Git hooks
 
-[husky](https://typicode.github.io/husky/) installs two hooks when you run `npm install`:
+[husky](https://typicode.github.io/husky/) installs three hooks when you run `npm install`:
 
 - **[pre-commit](.husky/pre-commit)** runs [lint-staged](https://github.com/lint-staged/lint-staged), which formats the staged files with Prettier.
-- **[pre-push](.husky/pre-push)** refuses to push commits whose author or committer email isn't my GitHub noreply address.
+- **[commit-msg](.husky/commit-msg)** runs [commitlint](https://commitlint.js.org), which rejects messages that don't follow [Conventional Commits](https://www.conventionalcommits.org).
+- **[pre-push](.husky/pre-push)** refuses to push commits whose author or committer email isn't my GitHub noreply address, and branches whose name doesn't follow [Conventional Branch](https://conventionalbranch.org), such as `feature/about-page`.
+
+[AGENTS.md](AGENTS.md#git-conventions) spells out the conventions for coding agents.
 
 ## License
 

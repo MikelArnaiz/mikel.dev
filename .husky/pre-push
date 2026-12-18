@@ -1,5 +1,9 @@
 #!/bin/sh
-# Refuse to push commits whose author or committer email isn't the allowed one.
+# Refuse to push:
+# - commits whose author or committer email isn't the allowed one;
+# - branches whose name doesn't follow Conventional Branch
+#   1.1.0 (https://conventionalbranch.org), for example feature/about-page.
+#   Trunk branches (main, master, develop) take no prefix.
 #
 # The allowed email defaults to the GitHub noreply address. Override it per
 # clone with: git config hooks.allowedEmail "you@example.com"
@@ -11,10 +15,27 @@ allowed="$(git config hooks.allowedEmail || echo 'MikelArnaiz@users.noreply.gith
 allowed_lc="$(printf '%s' "$allowed" | tr '[:upper:]' '[:lower:]')"
 zero="0000000000000000000000000000000000000000"
 status=0
+email_bad=
+# <type>/<description>: lowercase words joined by hyphens; dots allowed inside
+# a word, as in release/v1.2.0. No leading, trailing or repeated separators.
+segment='[a-z0-9]+(\.[a-z0-9]+)*'
+branch_pattern="^(feature|feat|bugfix|fix|hotfix|release|chore|ai|claude|codex|copilot|cursor)/$segment(-$segment)*\$"
 
 while read -r local_ref local_sha remote_ref remote_sha; do
 	# Deleting a remote branch pushes no commits.
 	[ "$local_sha" = "$zero" ] && continue
+
+	case "$remote_ref" in
+	refs/heads/main | refs/heads/master | refs/heads/develop) ;;
+	refs/heads/*)
+		branch="${remote_ref#refs/heads/}"
+		if ! printf '%s\n' "$branch" | grep -Eq "$branch_pattern"; then
+			printf 'pre-push: branch "%s" should be <type>/<description>, for example feature/about-page.\n  Types: feature, feat, bugfix, fix, hotfix, release, chore, ai, claude, codex, copilot, cursor.\n  Description: lowercase letters, numbers, hyphens between words, dots for versions.\n' "$branch" >&2
+			printf '  Rename it with: git branch -m <type>/<short-name>\n' >&2
+			status=1
+		fi
+		;;
+	esac
 
 	if [ "$remote_sha" = "$zero" ]; then
 		# New remote branch: check every commit the remote doesn't have yet.
@@ -35,10 +56,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
 	if [ -n "$bad" ]; then
 		printf 'pre-push: %s has commits not authored and committed as %s:\n%s\n' "$local_ref" "$allowed" "$bad" >&2
 		status=1
+		email_bad=1
 	fi
 done
 
-if [ "$status" -ne 0 ]; then
+if [ -n "$email_bad" ]; then
 	cat >&2 <<MSG
 
 Push refused. Set the right email with:
