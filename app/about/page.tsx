@@ -47,7 +47,9 @@ function Experience({ roles }: { roles: readonly Role[] }) {
                 )}
                 {location && ` · ${location}`}
               </p>
-              {description && <p className="cv-job-description">{description}</p>}
+              {description && (
+                <p className="cv-job-description">{description}</p>
+              )}
             </header>
             <ul>
               {achievements.map(({ label, text }) => (

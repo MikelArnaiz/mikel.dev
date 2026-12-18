@@ -39,7 +39,9 @@ export default function Home() {
           </div>
           <div>
             <dt>Core stack</dt>
-            <dd className="intro-stack">TypeScript&nbsp;· React&nbsp;· Next.js</dd>
+            <dd className="intro-stack">
+              TypeScript&nbsp;· React&nbsp;· Next.js
+            </dd>
           </div>
           <div>
             <dt>Profiles</dt>

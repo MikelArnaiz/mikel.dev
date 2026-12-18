@@ -17,11 +17,11 @@ I implement each checkpoint with an AI coding agent, then review it against the 
 
 ## Status
 
-| Milestone | Status |
-| --- | --- |
-| 1. Live homepage | Done |
-| 2. About and HTML CV | Done |
-| 3. Code formatting (Prettier) | Next |
+| Milestone                                                        | Status  |
+| ---------------------------------------------------------------- | ------- |
+| 1. Live homepage                                                 | Done    |
+| 2. About and HTML CV                                             | Done    |
+| 3. Code formatting (Prettier)                                    | Next    |
 | 4–7. Work pipeline, quality gates, case studies, profile rollout | Planned |
 
 ## Run it locally

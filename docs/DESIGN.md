@@ -155,13 +155,13 @@ content-widths:
 
 The page opens with **Mikel Arnaiz** as the display-sized `h1`, **Senior Frontend Engineer** as a bold paragraph at the responsive `h2` size, and the existing positioning line as an `h3`. The email action sits below the positioning line.
 
-| Element | Desktop | Mobile | Weight and color |
-| --- | --- | --- | --- |
-| Body copy in Summary, Skills, experience bullets, and Early Career | 16px (1rem) | 16px (1rem) | Regular with a 1.625 line-height (`leading-relaxed`) |
-| Section headings | 28px | 22px | 600, primary green (`#005C55` light, `#80D5CB` dark) |
-| Company names (`h3`) | 24px | 22px | 600, tight tracking, `on-surface` |
-| Job titles | 20px | 18px | 700, primary green (`#005C55` light, `#80D5CB` dark) |
-| Employment dates | 17px | 16px | 400, `on-surface-variant` (`#3E4947` light, `#BDC9C6` dark) |
+| Element                                                            | Desktop     | Mobile      | Weight and color                                            |
+| ------------------------------------------------------------------ | ----------- | ----------- | ----------------------------------------------------------- |
+| Body copy in Summary, Skills, experience bullets, and Early Career | 16px (1rem) | 16px (1rem) | Regular with a 1.625 line-height (`leading-relaxed`)        |
+| Section headings                                                   | 28px        | 22px        | 600, primary green (`#005C55` light, `#80D5CB` dark)        |
+| Company names (`h3`)                                               | 24px        | 22px        | 600, tight tracking, `on-surface`                           |
+| Job titles                                                         | 20px        | 18px        | 700, primary green (`#005C55` light, `#80D5CB` dark)        |
+| Employment dates                                                   | 17px        | 16px        | 400, `on-surface-variant` (`#3E4947` light, `#BDC9C6` dark) |
 
 Use the system UI sans-serif stack throughout, including dates, with zero web font downloads. Section headings sit directly on the page surface without pill backgrounds. Section headings and job titles meet WCAG AAA text contrast in both color schemes.
 

@@ -6,11 +6,11 @@ A professional portfolio is a public profile that explains what an engineer does
 
 A strong portfolio gives each reader a clear path.
 
-| Reader | What a good portfolio lets them do |
-| --- | --- |
-| Recruiter or referrer | Identify the target roles, core skills, relevant experience and work preferences. Find the CV and a contact route in under a minute. |
-| Hiring manager | Choose a case study by outcome, tell what the engineer owned and follow the evidence behind the result. |
-| Engineering reviewer | Find the public portfolio repository, run it from a clean checkout and trace technical decisions to code, tests and continuous integration (CI). |
+| Reader                | What a good portfolio lets them do                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Recruiter or referrer | Identify the target roles, core skills, relevant experience and work preferences. Find the CV and a contact route in under a minute.             |
+| Hiring manager        | Choose a case study by outcome, tell what the engineer owned and follow the evidence behind the result.                                          |
+| Engineering reviewer  | Find the public portfolio repository, run it from a clean checkout and trace technical decisions to code, tests and continuous integration (CI). |
 
 ## How to assess a portfolio
 
