@@ -1,5 +1,5 @@
 // Commit messages follow Conventional Commits: https://www.conventionalcommits.org
-export default {
+const config = {
   extends: ["@commitlint/config-conventional"],
   rules: {
     // Bodies keep each paragraph on one line, as GitHub writes squash messages,
@@ -8,3 +8,5 @@ export default {
     "footer-max-line-length": [0],
   },
 };
+
+export default config;
