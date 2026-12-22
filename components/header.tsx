@@ -1,28 +1,30 @@
 import Link from "next/link";
 import { email } from "../constants/contact";
+import layout from "../styles/layout.module.scss";
+import styles from "./header.module.scss";
 
 export function Header({ current }: { current: "home" | "about" }) {
   return (
     <>
-      <a className="skip-link" href="#main-content">
+      <a className={styles.skipLink} href="#main-content">
         Skip to content
       </a>
-      <header className="site-header shell">
+      <header className={`${styles.header} ${layout.shell}`}>
         <Link
-          className="wordmark"
+          className={styles.wordmark}
           href="/"
           aria-current={current === "home" ? "page" : undefined}
         >
           mikel.dev
         </Link>
-        <nav className="site-nav" aria-label="Primary">
+        <nav className={styles.nav} aria-label="Primary">
           <Link
             href="/about"
             aria-current={current === "about" ? "page" : undefined}
           >
-            About<span className="site-nav-desktop"> &amp; CV</span>
+            About<span className={styles.desktopOnly}> &amp; CV</span>
           </Link>
-          <a className="site-nav-desktop" href={`mailto:${email}`}>
+          <a className={styles.desktopOnly} href={`mailto:${email}`}>
             Contact
           </a>
         </nav>

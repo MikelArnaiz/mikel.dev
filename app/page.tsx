@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "../components/header";
 import { ProfileLinks } from "../components/profile-links";
+import profileStyles from "../components/profile-links.module.scss";
+import layout from "../styles/layout.module.scss";
+import styles from "./home.module.scss";
 
 export const metadata: Metadata = {
   title: "Mikel Arnaiz | Senior Frontend Engineer",
@@ -14,21 +17,25 @@ export default function Home() {
   return (
     <>
       <Header current="home" />
-      <main className="site-main shell" id="main-content" tabIndex={-1}>
-        <p className="intro-name">Mikel Arnaiz</p>
+      <main
+        className={`${layout.main} ${layout.shell}`}
+        id="main-content"
+        tabIndex={-1}
+      >
+        <p className={styles.introName}>Mikel Arnaiz</p>
         <h1>Senior Frontend Engineer</h1>
-        <p className="intro-positioning">
+        <p className={styles.introPositioning}>
           I build fast, reliable web products with a focus on frontend
           architecture, UI details, and developer experience.
         </p>
 
-        <div className="home-actions">
-          <Link className="primary-link" href="/about">
+        <div className={styles.actions}>
+          <Link className={styles.primaryLink} href="/about">
             View CV
           </Link>
         </div>
 
-        <dl className="intro-facts">
+        <dl className={styles.introFacts}>
           <div>
             <dt>Experience</dt>
             <dd>10+ years</dd>
@@ -39,22 +46,22 @@ export default function Home() {
           </div>
           <div>
             <dt>Core stack</dt>
-            <dd className="intro-stack">
+            <dd className={styles.introStack}>
               TypeScript&nbsp;· React&nbsp;· Next.js
             </dd>
           </div>
           <div>
             <dt>Profiles</dt>
-            <dd className="profile-links">
+            <dd className={profileStyles.group}>
               <ProfileLinks />
             </dd>
           </div>
         </dl>
 
-        <div className="home-description">
+        <div className={styles.description}>
           <section>
             <h2>How I work</h2>
-            <div className="work-principles">
+            <div className={styles.workPrinciples}>
               <div>
                 <h3>Frontend architecture</h3>
                 <p>

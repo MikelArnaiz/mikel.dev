@@ -1,22 +1,28 @@
 import { email } from "../constants/contact";
+import layout from "../styles/layout.module.scss";
+import styles from "./footer.module.scss";
 import { ProfileLinks } from "./profile-links";
+import profileStyles from "./profile-links.module.scss";
 
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="shell">
-        <div className="footer-contact">
+    <footer className={styles.footer}>
+      <div className={layout.shell}>
+        <div className={styles.contact}>
           <div>
             <h2>Reach out</h2>
-            <a className="contact-link" href={`mailto:${email}`}>
+            <a className={styles.contactLink} href={`mailto:${email}`}>
               {email}
             </a>
           </div>
-          <nav className="profile-links" aria-label="Profiles">
+          <nav
+            className={`${profileStyles.group} ${profileStyles.footer}`}
+            aria-label="Profiles"
+          >
             <ProfileLinks />
           </nav>
         </div>
-        <p className="footer-wordmark">mikel.dev</p>
+        <p className={styles.wordmark}>mikel.dev</p>
       </div>
     </footer>
   );

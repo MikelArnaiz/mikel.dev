@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import { Header } from "../../components/header";
+import layout from "../../styles/layout.module.scss";
+import styles from "./about.module.scss";
 import {
   earlierExperience,
   introduction,
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
 
 function Experience({ roles }: { roles: readonly Role[] }) {
   return (
-    <div className="cv-experience">
+    <div className={styles.experience}>
       {roles.map(
         ({
           employer,
@@ -33,11 +35,11 @@ function Experience({ roles }: { roles: readonly Role[] }) {
           achievements,
           technologies,
         }) => (
-          <article className="cv-job" key={employer}>
+          <article className={styles.job} key={employer}>
             <header>
               <h3>{employer}</h3>
-              <p className="cv-job-title">{title}</p>
-              <p className="cv-job-dates">
+              <p className={styles.jobTitle}>{title}</p>
+              <p className={styles.jobDates}>
                 <time dateTime={start.dateTime}>{start.label}</time>
                 {" – "}
                 {typeof end === "string" ? (
@@ -48,7 +50,7 @@ function Experience({ roles }: { roles: readonly Role[] }) {
                 {location && ` · ${location}`}
               </p>
               {description && (
-                <p className="cv-job-description">{description}</p>
+                <p className={styles.jobDescription}>{description}</p>
               )}
             </header>
             <ul>
@@ -59,7 +61,7 @@ function Experience({ roles }: { roles: readonly Role[] }) {
               ))}
             </ul>
             {technologies && (
-              <p className="cv-job-technologies">
+              <p className={styles.jobTechnologies}>
                 <strong>Tech:</strong> {technologies}
               </p>
             )}
@@ -74,16 +76,20 @@ export default function About() {
   return (
     <>
       <Header current="about" />
-      <main className="site-main cv-main shell" id="main-content" tabIndex={-1}>
-        <header className="cv-intro">
+      <main
+        className={`${layout.main} ${styles.main} ${layout.shell}`}
+        id="main-content"
+        tabIndex={-1}
+      >
+        <header>
           <h1>{introduction.name}</h1>
-          <p className="cv-role">{introduction.title}</p>
-          <p className="cv-location">{introduction.details}</p>
+          <p className={styles.role}>{introduction.title}</p>
+          <p className={styles.location}>{introduction.details}</p>
           <p>
             {introduction.links.map(({ label, href }, index) => (
               <Fragment key={href}>
                 {index > 0 && " · "}
-                <a className="cv-email" href={href}>
+                <a className={styles.email} href={href}>
                   {label}
                 </a>
               </Fragment>
@@ -91,18 +97,18 @@ export default function About() {
           </p>
         </header>
 
-        <section className="cv-section" aria-labelledby="summary-heading">
+        <section className={styles.section} aria-labelledby="summary-heading">
           <h2 id="summary-heading">Summary</h2>
-          <div className="cv-summary">
+          <div className={styles.summary}>
             {summary.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         </section>
 
-        <section className="cv-section" aria-labelledby="skills-heading">
+        <section className={styles.section} aria-labelledby="skills-heading">
           <h2 id="skills-heading">Skills</h2>
-          <dl className="cv-skills">
+          <dl className={styles.skills}>
             {skills.map(({ label, text }) => (
               <div key={label}>
                 <dt>
@@ -114,18 +120,21 @@ export default function About() {
           </dl>
         </section>
 
-        <section className="cv-section" aria-labelledby="experience-heading">
+        <section
+          className={styles.section}
+          aria-labelledby="experience-heading"
+        >
           <h2 id="experience-heading">Experience</h2>
           <Experience roles={professionalExperience} />
         </section>
 
         {earlierExperience.length > 0 && (
           <section
-            className="cv-section"
+            className={styles.section}
             aria-labelledby="early-career-heading"
           >
             <h2 id="early-career-heading">Early career</h2>
-            <ul className="cv-earlier-experience">
+            <ul className={styles.earlierExperience}>
               {earlierExperience.map(
                 ({ employer, title, years, description }) => (
                   <li key={employer}>
