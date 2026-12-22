@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Link from "next/link";
 import { email } from "../constants/contact";
 import layout from "../styles/layout.module.scss";
@@ -9,7 +10,7 @@ export function Header({ current }: { current: "home" | "about" }) {
       <a className={styles.skipLink} href="#main-content">
         Skip to content
       </a>
-      <header className={`${styles.header} ${layout.shell}`}>
+      <header className={clsx(styles.header, layout.shell)}>
         <Link
           className={styles.wordmark}
           href="/"

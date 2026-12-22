@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { email } from "../constants/contact";
 import layout from "../styles/layout.module.scss";
 import styles from "./footer.module.scss";
@@ -16,7 +17,7 @@ export function Footer() {
             </a>
           </div>
           <nav
-            className={`${profileStyles.group} ${profileStyles.footer}`}
+            className={clsx(profileStyles.group, profileStyles.footer)}
             aria-label="Profiles"
           >
             <ProfileLinks />

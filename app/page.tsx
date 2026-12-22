@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "../components/header";
@@ -18,7 +19,7 @@ export default function Home() {
     <>
       <Header current="home" />
       <main
-        className={`${layout.main} ${layout.shell}`}
+        className={clsx(layout.main, layout.shell)}
         id="main-content"
         tabIndex={-1}
       >

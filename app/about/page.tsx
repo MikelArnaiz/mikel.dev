@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import { Header } from "../../components/header";
@@ -77,7 +78,7 @@ export default function About() {
     <>
       <Header current="about" />
       <main
-        className={`${layout.main} ${styles.main} ${layout.shell}`}
+        className={clsx(layout.main, styles.main, layout.shell)}
         id="main-content"
         tabIndex={-1}
       >
