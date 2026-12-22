@@ -1,0 +1,22 @@
+$desktop-breakpoint: 48rem;
+
+@mixin section-heading {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.015625rem;
+
+  @media (min-width: $desktop-breakpoint) {
+    font-size: 1.75rem;
+    line-height: 2.125rem;
+    letter-spacing: -0.025rem;
+  }
+}
+
+@mixin interactive-transition($property) {
+  transition: $property 120ms ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0.01ms;
+  }
+}
