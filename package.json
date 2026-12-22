@@ -11,6 +11,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "build": "next build",
     "start": "next start",
+    "test:browser": "npm run build && playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky"
@@ -21,8 +22,10 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
+    "@playwright/test": "1.65.2",
     "@types/node": "24.19.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
@@ -31,6 +34,7 @@
     "eslint-config-prettier": "10.1.9",
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
+    "playwright-core": "1.65.2",
     "prettier": "3.10.2",
     "sass": "1.109.0",
     "typescript": "5.9.3"
