@@ -13,16 +13,19 @@ Work moves through written documents, one reviewable step at a time:
 3. **[Design system](docs/DESIGN.md)**: Direction D, the design direction I chose from mockups made in Google's Stitch, written up as color, type, spacing, responsive and focus rules.
 4. **[Decisions log](docs/decisions.md)**: what each checkpoint implemented, where it adapted the design, scope changes, and the evidence each one was verified with.
 
-I implement each checkpoint with an AI coding agent, then review it against the spec's verification steps before the next checkpoint starts. The [portfolio guide](docs/portfolio-guide.md) sets the criteria the site is assessed against.
+I implement each checkpoint with an AI coding agent, then review it against the spec's verification steps before the next checkpoint starts.
 
 ## Status
 
-| Milestone                                                        | Status  |
-| ---------------------------------------------------------------- | ------- |
-| 1. Live homepage                                                 | Done    |
-| 2. About and HTML CV                                             | Done    |
-| 3. Code formatting (Prettier)                                    | Done    |
-| 4–7. Work pipeline, quality gates, case studies, profile rollout | Planned |
+| Milestone                               | Status  |
+| --------------------------------------- | ------- |
+| 1. Live homepage                        | Done    |
+| 2. About and HTML CV                    | Done    |
+| 3. Code formatting (Prettier)           | Done    |
+| 4. Engineering quality and architecture | Planned |
+| 5. Credibility and discoverability      | Planned |
+| 6. Selected work                        | Planned |
+| 7. Interaction polish                   | Planned |
 
 ## Run it locally
 

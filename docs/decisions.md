@@ -29,16 +29,16 @@ The restricted sandbox blocked the local port used by Turbopack’s Sass worker.
 
 - [1b](mikel-dev-spec.md#1b-deploy-the-homepage) records the deployed commit and production checks for HTTPS, redirects, and the live contact path. The evidence above covers the local build.
 - [2](mikel-dev-spec.md#2-publish-about-and-the-html-cv) adds `/about` and **View CV**. [3](mikel-dev-spec.md#3-add-prettier) adds Prettier code formatting.
-- [5b](mikel-dev-spec.md#5b-add-the-theme-control-and-copy-email-feedback) adds the system-aware theme control and copy-email feedback. [5c](mikel-dev-spec.md#5c-add-browser-accessibility-and-link-checks) adds browser, accessibility, and link checks in CI.
-- [6a](mikel-dev-spec.md#6a-provide-and-approve-work-cases-in-a-release-preview) reviews the homepage proof point and case evidence. [6b](mikel-dev-spec.md#6b-publish-the-cases-navigation-and-metadata) publishes **View selected work**, the featured cases, and the remaining metadata assets. The two profile links are already present on Home.
+- [Milestone 7](mikel-dev-spec.md#milestone-7-interaction-polish) covers interaction polish. [4b](mikel-dev-spec.md#4b-add-lightweight-browser-accessibility-and-link-checks) adds browser, accessibility, and link checks in CI.
+- [6d](mikel-dev-spec.md#6d-prepare-and-approve-work-cases-in-a-release-preview) reviews the homepage proof point and case evidence. [6e](mikel-dev-spec.md#6e-publish-selected-work) publishes **View selected work**, the featured cases, and extends the metadata assets from [5b](mikel-dev-spec.md#5b-add-metadata-and-improve-discoverability). The two profile links are already present on Home.
 
 ## Repository published early
 
-**Decided** 2026-12-18 · [Checkpoint 7a](mikel-dev-spec.md#7a-publish-the-repository)
+**Decided** 2026-12-18 · Former checkpoint 7a, now [5a](mikel-dev-spec.md#5a-improve-repository-credibility-and-documentation)
 
 | Area    | Decision                                                                                                                                                                                                                                                                                                                      |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Timing  | Publish the repository before the selected work ships, so the process (brief, spec, checkpoints and this log) is visible while the site is built. Add a starter README and the license now; [7a](mikel-dev-spec.md#7a-publish-the-repository) completes the README once CI and the cases exist.                               |
+| Timing  | Publish the repository before the selected work ships, so the process (brief, spec, checkpoints and this log) is visible while the site is built. Add a starter README and the license now. The original plan completed the README once CI and the cases existed. See the roadmap revision below for the updated timing.      |
 | History | The history is a cleaned copy of the private working repository. Commits use my GitHub noreply address, and the Stitch design exports stay out, because their sample copy doesn't match my verified career history. The layout details they defined are inline in the [spec](mikel-dev-spec.md) and [Direction D](DESIGN.md). |
 | License | MIT for the code. The written content, including the CV and case studies, stays © Mikel Arnaiz.                                                                                                                                                                                                                               |
 
@@ -80,3 +80,24 @@ Verified on 2026-12-18 on macOS with Node `22.22.0` and npm `10.9.4`. The projec
 
 - commitlint accepted `feat: add x` and `docs(readme): explain hooks`, rejected `Add stuff`, `feat:missing space` and `Fix: x`, and passes on every commit on `main`.
 - The pre-push hook accepted `feature/about-page`, `feat/x`, `release/v1.2.0`, `chore/upgrade-node-v20.11`, `claude/security-patch`, `main` and `develop`, and refused `Feature/Add`, `fix/header_bug`, `feature/new--login`, `release/v1.-2.0`, `feature/-x`, `release/v1.2.0.`, `unknown/task`, `feature/` and `wip`.
+
+## Roadmap revision after milestone 3
+
+**Decided** 2026-12-22 · [Revised milestones](mikel-dev-spec.md#milestones-and-checkpoints)
+
+Preparing the professional case studies requires time to verify wording, ownership and figures. The current public Home and About routes can mature independently while that content is prepared. Bring forward engineering quality and repository credibility, group the complete Work feature in one milestone, and finish the interaction polish afterwards. Keep the existing Work feature branches available for later review and integration against the revised checkpoints.
+
+| Original checkpoint | Revised checkpoint | Decision                                                                                                                                                                          |
+| ------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 5a                  | 4a                 | Add baseline CI independently of Work. Add schema tests with content validation.                                                                                                  |
+| 5c                  | 4b                 | Begin with lightweight smoke, accessibility and internal link checks for Home and About. Extend coverage as Work and new interactions ship.                                       |
+| New                 | 4c                 | Refactor the global stylesheet into SCSS modules after the regression checks are in place.                                                                                        |
+| 5d                  | 4d                 | Replace recurring Lighthouse CI budgets with a manual performance review. Include browser compatibility and investigated legacy JavaScript, and measure meaningful optimizations. |
+| 7a                  | 5a                 | Improve the existing public repository and link it from Home before the cases are published.                                                                                      |
+| 6b (metadata)       | 5b                 | Add metadata and share previews to the existing public routes, then extend them when Work ships.                                                                                  |
+| 4a                  | 6a, 6c             | Review flexible MDX loading and rendering separately from Zod validation of the published collection.                                                                             |
+| 4b                  | 6b                 | Review the Work templates using fictional samples, then integrate schema validation.                                                                                              |
+| 6a, 6b (cases)      | 6d, 6e             | Review the actual cases and clearance, then publish selected work and its metadata.                                                                                               |
+| 5b                  | Milestone 7        | Review interaction polish as the final milestone.                                                                                                                                 |
+
+Milestones 1–3 retain their identifiers and scope. Remaining checkpoints follow the revised roadmap and can proceed independently when their prerequisites are met. The historical handoff links above now point to the revised checkpoint equivalents.
