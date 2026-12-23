@@ -6,36 +6,36 @@
   max-inline-size: 75ch;
 }
 
-.jobDates {
-  color: var(--on-surface-variant);
-  font-size: var(--control-size);
-  line-height: var(--control-line);
-  font-weight: 400;
-}
-
 .job {
-  h3 {
+  .employer {
     color: var(--on-surface);
     @include shared.subheading;
   }
 
-  .jobTitle {
+  .title {
     color: var(--primary);
     font-size: var(--lead-size);
     font-weight: 700;
     line-height: var(--lead-compact-line);
   }
 
-  .jobDescription,
-  .jobTechnologies {
+  .dates {
+    color: var(--on-surface-variant);
+    font-size: var(--control-size);
+    line-height: var(--control-line);
+    font-weight: 400;
+  }
+
+  .description,
+  .technologies {
     margin-block-start: 0.75rem;
   }
-}
 
-.job ul {
-  display: grid;
-  gap: 0.5rem;
-  margin-block: 1rem 0;
-  padding-inline-start: 1.25rem;
-  text-wrap: pretty;
+  .achievements {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 1rem 0;
+    padding-inline-start: 1.25rem;
+    text-wrap: pretty;
+  }
 }

@@ -11,8 +11,8 @@ export function Footer() {
       <div className={layout.shell}>
         <div className={styles.contact}>
           <div>
-            <h2>Reach out</h2>
-            <a className={styles.contactLink} href={`mailto:${email}`}>
+            <h2 className={styles.heading}>Reach out</h2>
+            <a className={styles.link} href={`mailto:${email}`}>
               {email}
             </a>
           </div>

@@ -20,12 +20,16 @@ export function Header({ current }: { current: "home" | "about" }) {
         </Link>
         <nav className={styles.nav} aria-label="Primary">
           <Link
+            className={styles.link}
             href="/about"
             aria-current={current === "about" ? "page" : undefined}
           >
             About<span className={styles.desktopOnly}> &amp; CV</span>
           </Link>
-          <a className={styles.desktopOnly} href={`mailto:${email}`}>
+          <a
+            className={clsx(styles.link, styles.desktopOnly)}
+            href={`mailto:${email}`}
+          >
             Contact
           </a>
         </nav>
