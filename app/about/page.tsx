@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import type { Metadata } from "next";
 import { Fragment } from "react";
+import { Experience } from "../../components/experience/experience";
 import { Header } from "../../components/header/header";
 import layout from "../../styles/layout.module.scss";
 import styles from "./about.module.scss";
@@ -10,8 +11,7 @@ import {
   professionalExperience,
   skills,
   summary,
-  type Role,
-} from "./experience";
+} from "./cv";
 
 export const metadata: Metadata = {
   title: "About & CV | Mikel Arnaiz",
@@ -21,57 +21,6 @@ export const metadata: Metadata = {
   // The About copy is awaiting approval for publication.
   robots: { index: false },
 };
-
-function Experience({ roles }: { roles: readonly Role[] }) {
-  return (
-    <div className={styles.experience}>
-      {roles.map(
-        ({
-          employer,
-          title,
-          start,
-          end,
-          location,
-          description,
-          achievements,
-          technologies,
-        }) => (
-          <article className={styles.job} key={employer}>
-            <header>
-              <h3>{employer}</h3>
-              <p className={styles.jobTitle}>{title}</p>
-              <p className={styles.jobDates}>
-                <time dateTime={start.dateTime}>{start.label}</time>
-                {" – "}
-                {typeof end === "string" ? (
-                  end
-                ) : (
-                  <time dateTime={end.dateTime}>{end.label}</time>
-                )}
-                {location && ` · ${location}`}
-              </p>
-              {description && (
-                <p className={styles.jobDescription}>{description}</p>
-              )}
-            </header>
-            <ul>
-              {achievements.map(({ label, text }) => (
-                <li key={label}>
-                  <strong>{label}.</strong> {text}
-                </li>
-              ))}
-            </ul>
-            {technologies && (
-              <p className={styles.jobTechnologies}>
-                <strong>Tech:</strong> {technologies}
-              </p>
-            )}
-          </article>
-        ),
-      )}
-    </div>
-  );
-}
 
 export default function About() {
   return (
