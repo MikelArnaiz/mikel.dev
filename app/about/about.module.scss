@@ -57,7 +57,7 @@
   border-block-start: 1px solid var(--outline-variant);
   color: var(--on-surface-variant);
 
-  h2 {
+  .heading {
     @include shared.section-heading;
     color: var(--primary);
   }

@@ -17,9 +17,9 @@ export function Experience({ roles }: { roles: readonly Role[] }) {
         }) => (
           <article className={styles.job} key={employer}>
             <header>
-              <h3>{employer}</h3>
-              <p className={styles.jobTitle}>{title}</p>
-              <p className={styles.jobDates}>
+              <h3 className={styles.employer}>{employer}</h3>
+              <p className={styles.title}>{title}</p>
+              <p className={styles.dates}>
                 <time dateTime={start.dateTime}>{start.label}</time>
                 {" – "}
                 {typeof end === "string" ? (
@@ -30,10 +30,10 @@ export function Experience({ roles }: { roles: readonly Role[] }) {
                 {location && ` · ${location}`}
               </p>
               {description && (
-                <p className={styles.jobDescription}>{description}</p>
+                <p className={styles.description}>{description}</p>
               )}
             </header>
-            <ul>
+            <ul className={styles.achievements}>
               {achievements.map(({ label, text }) => (
                 <li key={label}>
                   <strong>{label}.</strong> {text}
@@ -41,7 +41,7 @@ export function Experience({ roles }: { roles: readonly Role[] }) {
               ))}
             </ul>
             {technologies && (
-              <p className={styles.jobTechnologies}>
+              <p className={styles.technologies}>
                 <strong>Tech:</strong> {technologies}
               </p>
             )}

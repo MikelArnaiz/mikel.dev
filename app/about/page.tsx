@@ -48,7 +48,9 @@ export default function About() {
         </header>
 
         <section className={styles.section} aria-labelledby="summary-heading">
-          <h2 id="summary-heading">Summary</h2>
+          <h2 className={styles.heading} id="summary-heading">
+            Summary
+          </h2>
           <div className={styles.summary}>
             {summary.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -57,7 +59,9 @@ export default function About() {
         </section>
 
         <section className={styles.section} aria-labelledby="skills-heading">
-          <h2 id="skills-heading">Skills</h2>
+          <h2 className={styles.heading} id="skills-heading">
+            Skills
+          </h2>
           <dl className={styles.skills}>
             {skills.map(({ label, text }) => (
               <div key={label}>
@@ -74,7 +78,9 @@ export default function About() {
           className={styles.section}
           aria-labelledby="experience-heading"
         >
-          <h2 id="experience-heading">Experience</h2>
+          <h2 className={styles.heading} id="experience-heading">
+            Experience
+          </h2>
           <Experience roles={professionalExperience} />
         </section>
 
@@ -83,7 +89,9 @@ export default function About() {
             className={styles.section}
             aria-labelledby="early-career-heading"
           >
-            <h2 id="early-career-heading">Early career</h2>
+            <h2 className={styles.heading} id="early-career-heading">
+              Early career
+            </h2>
             <ul className={styles.earlierExperience}>
               {earlierExperience.map(
                 ({ employer, title, years, description }) => (

@@ -82,7 +82,7 @@
     }
   }
 
-  .introStack {
+  .stack {
     color: var(--primary);
     font:
       500 var(--small-size) / var(--small-line) ui-monospace,
@@ -93,41 +93,43 @@
   }
 }
 
-.description {
+.sections {
   display: grid;
   gap: var(--section-space);
   margin-block-start: 2rem;
 
-  h2 {
+  .heading {
     margin-block-end: 1rem;
     @include shared.section-heading;
   }
-
-  p {
-    color: var(--on-surface-variant);
-  }
-
-  > section > p {
-    font-size: var(--lead-size);
-    line-height: var(--lead-line);
-  }
 }
 
-.workPrinciples {
-  display: grid;
-  gap: 1.5rem;
+.howIWork {
+  .principles {
+    display: grid;
+    gap: 1.5rem;
 
-  @media (min-width: shared.$desktop-breakpoint) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 2rem;
+    @media (min-width: shared.$desktop-breakpoint) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 2rem;
+    }
   }
 
-  h3 {
+  .title {
     margin-block-end: 0.25rem;
     @include shared.subheading;
   }
 
-  p {
+  .description {
     max-inline-size: min(65ch, 42.5rem);
+    color: var(--on-surface-variant);
+  }
+}
+
+.collaboration {
+  .description {
+    color: var(--on-surface-variant);
+    font-size: var(--lead-size);
+    line-height: var(--lead-line);
   }
 }
