@@ -26,8 +26,7 @@
   font-weight: 700;
 }
 
-.location,
-.jobDates {
+.location {
   color: var(--on-surface-variant);
   font-size: var(--control-size);
   line-height: var(--control-line);
@@ -76,7 +75,6 @@
 }
 
 .skills,
-.experience,
 .earlierExperience {
   max-inline-size: 75ch;
 }
@@ -97,39 +95,10 @@
   }
 }
 
-.experience {
-  display: grid;
-  gap: 2rem;
-}
-
-.job {
-  h3 {
-    color: var(--on-surface);
-    @include shared.subheading;
-  }
-
-  .jobTitle {
-    color: var(--primary);
-    font-size: var(--lead-size);
-    font-weight: 700;
-    line-height: var(--lead-compact-line);
-  }
-
-  .jobDescription,
-  .jobTechnologies {
-    margin-block-start: 0.75rem;
-  }
-}
-
-.job ul,
 .earlierExperience {
   display: grid;
   gap: 0.5rem;
   margin-block: 0;
   padding-inline-start: 1.25rem;
   text-wrap: pretty;
-}
-
-.job ul {
-  margin-block-start: 1rem;
 }
