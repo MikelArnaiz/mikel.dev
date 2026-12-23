@@ -18,6 +18,7 @@
   --footer-outline: #3e4947;
   --gutter: 1rem;
   --section-space: 2rem;
+  --reading-width: 46rem;
   --body-size: 1.0625rem;
   --body-line: 1.588;
   --control-size: 0.9375rem;
@@ -96,6 +97,7 @@ h1 {
   line-height: var(--display-line);
   letter-spacing: -0.02em;
   font-weight: 700;
+  text-wrap: balance;
 
   @media (min-width: shared.$desktop-breakpoint) {
     margin-block: 0.5rem;

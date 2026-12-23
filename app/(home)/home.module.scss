@@ -30,10 +30,11 @@
 }
 
 .introPositioning {
-  max-inline-size: 48rem;
+  max-inline-size: var(--reading-width);
   color: var(--on-surface-variant);
   font-size: 1.25rem;
   line-height: 1.4;
+  text-wrap: balance;
 
   @media (min-width: shared.$desktop-breakpoint) {
     font-size: 1.5rem;
@@ -84,6 +85,7 @@
 
   .stack {
     color: var(--primary);
+    text-wrap: balance;
     font:
       500 var(--small-size) / var(--small-line) ui-monospace,
       SFMono-Regular,
@@ -131,5 +133,6 @@
     color: var(--on-surface-variant);
     font-size: var(--lead-size);
     line-height: var(--lead-line);
+    text-wrap: balance;
   }
 }

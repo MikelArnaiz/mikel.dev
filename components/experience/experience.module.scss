@@ -3,7 +3,6 @@
 .experience {
   display: grid;
   gap: 2rem;
-  max-inline-size: 75ch;
 }
 
 .job {
@@ -17,6 +16,7 @@
     font-size: var(--lead-size);
     font-weight: 700;
     line-height: var(--lead-compact-line);
+    text-wrap: balance;
   }
 
   .dates {
