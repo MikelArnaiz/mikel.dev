@@ -33,7 +33,7 @@ The checkpoints below specify when each requirement applies. Use `/` for Home, `
 ### Shared layout and behavior
 
 - Use the semantic palette, type scale and spacing in [Direction D](DESIGN.md). The light canvas is `#FCFCFD` with teal `#005C55`, and the dark canvas is `#101414` with teal `#80D5CB`. Use the specified system sans-serif stack for text and system monospace for code, tags and metrics. Load zero web fonts.
-- Center the shared shell within a 960px maximum width, with 24px desktop and 16px mobile horizontal padding. Use the specified 44px desktop and 30px mobile display sizes. Let action rows wrap at natural widths and keep page-level horizontal scrolling absent on narrow screens. Let wide article code scroll within its own block.
+- Center the shared shell within a 960px maximum width, with 24px desktop and 16px mobile horizontal padding. Use a `48rem` desktop breakpoint, `rem` font sizes and unitless line heights. Set the base body to 17px with 27px line height on mobile and 18px with 29px line height on desktop. Use the shared heading, prose and metadata sizes in the [typography scale](DESIGN.md#typography). Let action rows wrap at natural widths and keep page-level horizontal scrolling absent on narrow screens. Let wide article code scroll within its own block.
 - Use a borderless header with the wordmark linking home. Desktop shows **Work**, **About & CV**, **Contact** and the theme control. Mobile shows **Work**, **About** and the theme control without a drawer. Indicate the active Work or About section and mark exact current-page links programmatically.
 - Keep the inverted **Reach out** footer on every page, starting with one contact link in the MVP. For the completed portfolio, include contact, CV, Work, About, LinkedIn and GitHub. Use the 7/5 desktop split for actions and links, then a divider, wordmark and secondary metadata. On mobile, stack the groups, wrap actions and links, omit the divider and secondary metadata, and use the larger closing wordmark. The desktop divider separates the `mikel.dev` wordmark from the secondary line **Frontend Architecture · DevExp · UI**. [Responsive rules](DESIGN.md#responsive-rules)
 - Use one descriptive page `h1`, logical subsections, semantic landmarks and native links and buttons. Provide a keyboard-visible skip link, a logical tab order and a visible 2px focus indicator on each interactive element in both themes and the inverted footer. Use the design’s teal hover and border states with readable text, icons and focus on their actual backgrounds. Use a single keyboard stop per linked card.
@@ -44,7 +44,9 @@ The checkpoints below specify when each requirement applies. Use `/` for Home, `
 
 Lead with Mikel Arnaiz, **Senior Frontend Engineer**, and positioning for TypeScript, React and Next.js work. Surface 10+ years of experience and Spain · Remote near the opening actions. Put **View selected work** first and link it to the featured section. Place **View CV** beside it and link it to the HTML About & CV page. Show contact and copy next to the desktop actions, with contact in the mobile fact strip.
 
-Use the four-column desktop fact strip for Experience, Location, Core stack and Profiles, and a 2×2 mobile strip with contact in the fourth cell. Follow it with a short introduction covering what Mikel builds, one cleared proof point and the roles he wants next. Below the divider, show **Proof of work**, an **All work** link to the index and two case cards. Use equal-height columns on desktop and a single column on mobile. Keep the hero and footer action rows at natural button widths: they sit side by side when there is room and wrap on narrow screens instead of stretching. The hero heading order is the name, then **Senior Frontend Engineer** as the `h1`, then the positioning line.
+Use the four-column desktop fact strip for Experience, Location, Core stack and Profiles, and a 2×2 mobile strip with contact in the fourth cell. Reflow the strip to a single column below `20rem`. Follow it with a short introduction covering what Mikel builds, one cleared proof point and the roles he wants next. Below the divider, show **Proof of work**, an **All work** link to the index and two case cards. Use equal-height columns on desktop and a single column on mobile. Keep the hero and footer action rows at natural button widths: they sit side by side when there is room and wrap on narrow screens instead of stretching. The hero heading order is the name, then **Senior Frontend Engineer** as the `h1`, then the positioning line.
+
+Use a 34px mobile and 48px desktop hero title. Set **How I work** paragraphs to 17px on mobile and 18px on desktop, with a maximum inline size of `min(65ch, 42.5rem)`. Set **Collaboration** prose to 18px on mobile and 20px on desktop, spanning the full content width of the page shell. Apply the remaining heading, label and line-height values from [Home typography](DESIGN.md#home).
 
 ### Case-study index
 
@@ -52,7 +54,7 @@ Use the **Proof of work** heading, a short description of what readers will lear
 
 ### Case-study detail
 
-Start with **Back to proof of work**, then the employer/role metadata, title and short problem, role and outcome summary. Center the article at 65ch on desktop and use one column within the mobile gutters. Support the case-study content structure with a visually distinct result callout. Render the baseline, measurement scope and evidence source for quantitative outcomes. Support publishable evidence links and supporting material where available, and let long code blocks scroll independently. On mobile, use 15px body text for the article prose.
+Start with **Back to proof of work**, then the employer/role metadata, title and short problem, role and outcome summary. Center the article at 65ch on desktop and use one column within the mobile gutters. Support the case-study content structure with a visually distinct result callout. Render the baseline, measurement scope and evidence source for quantitative outcomes. Support publishable evidence links and supporting material where available, and let long code blocks scroll independently. Use 18px body text with 28px line height on mobile and 20px body text with 32px line height on desktop.
 
 #### Case-study content
 
@@ -72,6 +74,8 @@ Where relevant, use safe original diagrams, demos, links, data-model description
 ### About & CV
 
 Lead with name, role and Spain · Remote. Place the email at the top, with copy email on desktop. Use the divided HTML sections **Summary**, **Skills**, **Professional Experience** and **Earlier Experience**. Show employers, roles and verified dates where applicable, with concise achievement bullets and grouped skills. Keep section headings teal and stack everything in reading order on mobile. The HTML career summary is the only CV on the site. The PDF CV carries personal contact details, so Mikel sends it to recruiters directly instead of publishing it. [About & CV typography and spacing](DESIGN.md#about--cv)
+
+Use a 34px mobile and 48px desktop name heading. Set Summary prose to 18px on mobile and 20px on desktop, spanning the full content width of the page shell. Set Skills, Experience and Earlier Experience body text to 17px on mobile and 18px on desktop, with a maximum inline size of `75ch`. Apply the remaining [About typography and spacing requirements](DESIGN.md#about--cv).
 
 ## Milestones and checkpoints
 
@@ -139,9 +143,9 @@ Review the browser results and caught failures. Keep the suite focused on the po
 
 **Prerequisites.** The checks in 4a and 4b provide the regression baseline.
 
-**Scope.** Refactor the global SCSS into colocated page and component modules. Give each shared component under `components/` its own directory, with its named `.tsx` and matching `.module.scss` files together. Keep design tokens, resets and base document styles global, and share Sass breakpoints and mixins where useful. Preserve Direction D and the existing responsive layouts and interactions.
+**Scope.** Refactor the global SCSS into colocated page and component modules. Give each shared component under `components/` its own directory, with its named `.tsx` and matching `.module.scss` files together. Keep design tokens, resets and base document styles global, and share Sass breakpoints and mixins where useful. Apply the [responsive typography scale](DESIGN.md#typography) and [reading widths](DESIGN.md#spacing--content-widths) to Home and About, maintaining the existing color palette and interactions.
 
-**Verification and review.** Run CI and compare Home and About before and after the refactor at representative mobile and desktop widths. Check layout, focus, contrast and navigation. Review the style organization and representative screenshots.
+**Verification and review.** Run CI and review Home and About at 320px, 390px, 768px and 1280px, at 200% zoom and in each supported color scheme. Check typography, reading widths, layout, focus, contrast and navigation. Review the style organization and representative screenshots.
 
 #### 4d. Review and optimize performance
 
