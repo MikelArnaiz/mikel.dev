@@ -1,9 +1,9 @@
 import clsx from "clsx";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Header } from "../components/header";
-import { ProfileLinks } from "../components/profile-links";
-import profileStyles from "../components/profile-links.module.scss";
+import { Header } from "../components/header/header";
+import { ProfileLinks } from "../components/profile-links/profile-links";
+import profileStyles from "../components/profile-links/profile-links.module.scss";
 import layout from "../styles/layout.module.scss";
 import styles from "./home.module.scss";
 
