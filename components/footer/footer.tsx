@@ -1,9 +1,9 @@
 import clsx from "clsx";
-import { email } from "../constants/contact";
-import layout from "../styles/layout.module.scss";
+import { email } from "../../constants/contact";
+import layout from "../../styles/layout.module.scss";
 import styles from "./footer.module.scss";
-import { ProfileLinks } from "./profile-links";
-import profileStyles from "./profile-links.module.scss";
+import { ProfileLinks } from "../profile-links/profile-links";
+import profileStyles from "../profile-links/profile-links.module.scss";
 
 export function Footer() {
   return (

@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import Link from "next/link";
-import { email } from "../constants/contact";
-import layout from "../styles/layout.module.scss";
+import { email } from "../../constants/contact";
+import layout from "../../styles/layout.module.scss";
 import styles from "./header.module.scss";
 
 export function Header({ current }: { current: "home" | "about" }) {

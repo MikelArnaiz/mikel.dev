@@ -101,3 +101,14 @@ Preparing the professional case studies requires time to verify wording, ownersh
 | 5b                  | Milestone 7        | Review interaction polish as the final milestone.                                                                                                                                 |
 
 Milestones 1–3 retain their identifiers and scope. Remaining checkpoints follow the revised roadmap and can proceed independently when their prerequisites are met. The historical handoff links above now point to the revised checkpoint equivalents.
+
+## 4c · Refactor styles into SCSS modules
+
+[Checkpoint 4c](mikel-dev-spec.md#4c-refactor-styles-into-scss-modules) · Initial module refactor `823aff6` · Class composition `7c7f5e3` · Component directory follow-up
+
+- Keep global design tokens, document styles, and resets in `app/globals.scss`. Share layout classes in `styles/layout.module.scss` and Sass mixins and breakpoints in `styles/_shared.scss`.
+- Colocate each shared component with its SCSS module inside its own directory under `components/`, using the existing kebab-case file names and named component exports. Use `clsx` to compose classes where needed. [Component structure](../README.md#project-structure)
+
+### Review evidence
+
+Verified the component directory follow-up on 2026-12-23 with Node `24.24.0`. Lint, typechecking, formatting and the production build passed. Both `/` and `/about` are prerendered. All 12 Playwright checks passed across desktop (1280px) and mobile (390px), including the navigation, keyboard focus, internal links, overflow and axe accessibility checks.

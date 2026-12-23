@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import type { Metadata } from "next";
 import { Fragment } from "react";
-import { Header } from "../../components/header";
+import { Header } from "../../components/header/header";
 import layout from "../../styles/layout.module.scss";
 import styles from "./about.module.scss";
 import {

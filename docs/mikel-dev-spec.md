@@ -139,7 +139,7 @@ Review the browser results and caught failures. Keep the suite focused on the po
 
 **Prerequisites.** The checks in 4a and 4b provide the regression baseline.
 
-**Scope.** Refactor the global SCSS into colocated page and component modules. Keep design tokens, resets and base document styles global, and share Sass breakpoints and mixins where useful. Preserve Direction D and the existing responsive layouts and interactions.
+**Scope.** Refactor the global SCSS into colocated page and component modules. Give each shared component under `components/` its own directory, with its named `.tsx` and matching `.module.scss` files together. Keep design tokens, resets and base document styles global, and share Sass breakpoints and mixins where useful. Preserve Direction D and the existing responsive layouts and interactions.
 
 **Verification and review.** Run CI and compare Home and About before and after the refactor at representative mobile and desktop widths. Check layout, focus, contrast and navigation. Review the style organization and representative screenshots.
 
