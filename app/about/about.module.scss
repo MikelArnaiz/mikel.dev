@@ -19,20 +19,23 @@
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 2rem;
-  font-size: 1rem;
-  line-height: 1.625;
 }
 
 .role {
-  @include shared.section-heading;
+  @include shared.subheading;
   font-weight: 700;
+}
+
+.location,
+.jobDates {
+  color: var(--on-surface-variant);
+  font-size: var(--control-size);
+  line-height: var(--control-line);
+  font-weight: 400;
 }
 
 .location {
   margin-block-start: 0.25rem;
-  color: var(--on-surface-variant);
-  font-size: 1rem;
-  font-weight: 400;
 }
 
 .email {
@@ -41,7 +44,8 @@
   min-block-size: 2.75rem;
   margin-block-start: 1rem;
   color: var(--primary);
-  font-size: 0.875rem;
+  font-size: var(--control-size);
+  line-height: var(--control-line);
   font-weight: 500;
   text-underline-offset: 0.25em;
 }
@@ -66,7 +70,15 @@
 
 .summary {
   display: grid;
-  gap: 1rem;
+  gap: 1em;
+  font-size: var(--lead-size);
+  line-height: var(--lead-line);
+}
+
+.skills,
+.experience,
+.earlierExperience {
+  max-inline-size: 75ch;
 }
 
 .skills {
@@ -93,41 +105,19 @@
 .job {
   h3 {
     color: var(--on-surface);
-    font-size: 1.375rem;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
+    @include shared.subheading;
   }
 
   .jobTitle {
     color: var(--primary);
-    font-size: 1.125rem;
+    font-size: var(--lead-size);
     font-weight: 700;
-    line-height: 1.4;
-  }
-
-  .jobDates {
-    color: var(--on-surface-variant);
-    font-weight: 400;
+    line-height: var(--lead-compact-line);
   }
 
   .jobDescription,
   .jobTechnologies {
     margin-block-start: 0.75rem;
-  }
-
-  @media (min-width: shared.$desktop-breakpoint) {
-    h3 {
-      font-size: 1.5rem;
-    }
-
-    .jobTitle {
-      font-size: 1.25rem;
-    }
-
-    .jobDates {
-      font-size: 1.0625rem;
-    }
   }
 }
 

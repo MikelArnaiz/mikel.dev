@@ -108,7 +108,13 @@ Milestones 1–3 retain their identifiers and scope. Remaining checkpoints follo
 
 - Keep global design tokens, document styles, and resets in `app/globals.scss`. Share layout classes in `styles/layout.module.scss` and Sass mixins and breakpoints in `styles/_shared.scss`.
 - Colocate each shared component with its SCSS module inside its own directory under `components/`, using the existing kebab-case file names and named component exports. Use `clsx` to compose classes where needed. [Component structure](../README.md#project-structure)
+- Implement the [typography scale](DESIGN.md#typography) for Home, About and shared components using responsive `rem` sizes, unitless line heights, bounded prose widths and a reflowing fact strip.
+- Share display, section heading, subheading, lead, body and metadata sizes across Home and About. Use the same section heading scale in the footer and a more compact job title size in the CV.
 
 ### Review evidence
 
 Verified the component directory follow-up on 2026-12-23 with Node `24.24.0`. Lint, typechecking, formatting and the production build passed. Both `/` and `/about` are prerendered. All 12 Playwright checks passed across desktop (1280px) and mobile (390px), including the navigation, keyboard focus, internal links, overflow and axe accessibility checks.
+
+After applying the typography scale, lint, formatting, the production build and all 12 Playwright checks passed again. Additional Chromium checks confirmed the rendered heading and prose sizes, reading widths, zero horizontal overflow and zero axe violations at 320px, 390px, 768px and 1280px, plus 384px and 640px (the effective viewport widths at 200% zoom from 768px and 1280px). Both light and dark preferences were checked. Reviewed screenshots of Home and About at 390px and 1280px.
+
+After sharing the type scale across Home and About, lint, formatting, the production build and all 12 Playwright checks passed again. Chromium verified role sizes, overflow and axe accessibility across all 24 route, viewport and color-scheme combinations. Reviewed both pages at 320px, 390px, 768px and 1280px and confirmed the existing reading widths.

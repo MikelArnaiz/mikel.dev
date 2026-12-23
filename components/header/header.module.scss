@@ -42,9 +42,9 @@
     display: inline-block;
     padding-block: 0.75rem;
     color: var(--on-surface-variant);
-    font-size: 0.875rem;
+    font-size: var(--control-size);
     font-weight: 500;
-    line-height: 1.25rem;
+    line-height: var(--control-line);
     text-decoration: none;
     @include shared.interactive-transition(color);
 
@@ -71,7 +71,7 @@
   color: inherit;
   font-size: 1.125rem;
   font-weight: 600;
-  line-height: 1.625rem;
+  line-height: 1.444;
   letter-spacing: -0.00625rem;
   text-decoration: none;
   @include shared.interactive-transition(color);

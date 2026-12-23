@@ -18,16 +18,38 @@
   --footer-outline: #3e4947;
   --gutter: 1rem;
   --section-space: 2rem;
-  --display-size: 1.875rem;
-  --display-line: 2.25rem;
-  --display-tracking: -0.03125rem;
+  --body-size: 1.0625rem;
+  --body-line: 1.588;
+  --control-size: 0.9375rem;
+  --control-line: 1.467;
+  --small-size: 0.875rem;
+  --small-line: 1.429;
+  --lead-size: 1.125rem;
+  --lead-line: 1.556;
+  --lead-compact-line: 1.444;
+  --subheading-size: 1.375rem;
+  --subheading-line: 1.273;
+  --section-heading-size: 1.625rem;
+  --section-heading-line: 1.231;
+  --display-size: 2.125rem;
+  --display-line: 1.176;
 
   @media (min-width: shared.$desktop-breakpoint) {
     --gutter: 1.5rem;
     --section-space: 3.5rem;
-    --display-size: 2.75rem;
-    --display-line: 3.125rem;
-    --display-tracking: -0.046875rem;
+    --body-size: 1.125rem;
+    --body-line: 1.611;
+    --control-size: 1rem;
+    --control-line: 1.5;
+    --lead-size: 1.25rem;
+    --lead-line: 1.6;
+    --lead-compact-line: 1.4;
+    --subheading-size: 1.5rem;
+    --subheading-line: 1.25;
+    --section-heading-size: 2rem;
+    --section-heading-line: 1.25;
+    --display-size: 3rem;
+    --display-line: 1.167;
   }
 }
 
@@ -46,7 +68,7 @@ body {
   background: var(--surface);
   color: var(--on-surface);
   font:
-    400 0.9375rem / 1.5rem system-ui,
+    400 var(--body-size) / var(--body-line) system-ui,
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
@@ -72,7 +94,7 @@ h1 {
   margin-block: 0.25rem;
   font-size: var(--display-size);
   line-height: var(--display-line);
-  letter-spacing: var(--display-tracking);
+  letter-spacing: -0.02em;
   font-weight: 700;
 
   @media (min-width: shared.$desktop-breakpoint) {
