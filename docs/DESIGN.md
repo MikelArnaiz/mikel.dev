@@ -91,7 +91,7 @@ Metrics below are pixel equivalents at the default browser font size, shown as f
 | Fact values                  | 17 / 24 | 18 / 26 | 600    |
 | Core stack (monospace)       | 14 / 20 | 14 / 20 | 500    |
 
-Use the role as the hero's primary heading, with the positioning paragraph below it. Keep the work principles in two columns on desktop and a single column on mobile. Let the facts grid reflow at narrow widths.
+Use the role as the hero's primary heading, with the positioning paragraph below it. Balance heading, positioning, Collaboration and core stack line breaks. Keep the work principles in two columns on desktop and a single column on mobile. Let the facts grid reflow at narrow widths.
 
 ## Spacing & Content Widths
 
@@ -106,14 +106,14 @@ spacing:
   page-margin: 24px
 content-widths:
   page-max: 960px
+  reading-max: 46rem
   article-prose: 65ch
   work-principles-max: 42.5rem
-  cv-detail-prose: 75ch
   mobile-padding: 16px
   desktop-padding: 24px
 ```
 
-- Keep the 60rem page shell. Limit work principle paragraphs to `min(65ch, 42.5rem)` and Skills, Experience and Early Career to `75ch`. Let Summary and Collaboration span the full width of the shell's content area. Align section text to the start of the shell.
+- Keep the 60rem shell for Home, navigation and footer. Share a 46rem reading width between Home's hero positioning and About's centered main area. Add the horizontal gutters to the About shell, giving it a 49rem maximum width on desktop. Let its sections and dividers span that content width. Limit work principle paragraphs to `min(65ch, 42.5rem)` and let Collaboration span the Home shell's content area. Align section text to the start of its shell.
 - Give continuous prose about 1em between paragraphs. Preserve the 2rem spacing between CV jobs and the existing section dividers. Allow headings to wrap at narrow widths and keep tracking subtle (around `-0.02em` for display headings and `-0.01em` for section headings).
 - Review the scale on Home and About at 320px, 390px, 768px and 1280px, at 200% zoom, and with each supported color scheme. Check the facts grid, heading wraps, reading widths, focus and contrast with the existing browser suite.
 
@@ -133,9 +133,9 @@ The page opens with **Mikel Arnaiz** as the display-sized `h1`, **Senior Fronten
 | Job titles                          | 18 / 26 | 20 / 28 | 700    |
 | Early Career entries                | 17 / 27 | 18 / 29 | 400    |
 
-Use teal for section headings and job titles, neutral colors for employer names and metadata, and bold inline labels in the CV sections.
+Use teal for section headings and job titles, neutral colors for employer names and metadata, and bold inline labels in the CV sections. Balance heading and job title line breaks and use pretty wrapping for the CV prose.
 
-Keep section headings directly on the page surface. The sections remain single-column inside the 960px shell, with full-width dividers and Summary prose. Leave 32px above each divider, 32px of top padding, and 24px below the heading. Stack skills with a 0.75rem gap, and leave 16px between each job header and its bullet list and 32px between job entries.
+Keep section headings directly on the page surface. The sections remain single-column inside the centered 49rem main shell, with dividers and prose aligned to the same content width. Leave 32px above each divider, 32px of top padding, and 24px below the heading. Stack skills with a 0.75rem gap, and leave 16px between each job header and its bullet list and 32px between job entries.
 
 ## Responsive Rules
 

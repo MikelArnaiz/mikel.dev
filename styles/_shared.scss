@@ -5,6 +5,7 @@ $desktop-breakpoint: 48rem;
   font-weight: 600;
   line-height: var(--section-heading-line);
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 @mixin subheading {
@@ -12,6 +13,7 @@ $desktop-breakpoint: 48rem;
   font-weight: 600;
   line-height: var(--subheading-line);
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 @mixin interactive-transition($property) {

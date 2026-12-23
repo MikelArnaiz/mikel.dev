@@ -15,6 +15,7 @@
 }
 
 .main {
+  --shell-max-inline-size: calc(var(--reading-width) + 2 * var(--gutter));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
@@ -72,11 +73,6 @@
   gap: 1em;
   font-size: var(--lead-size);
   line-height: var(--lead-line);
-}
-
-.skills,
-.earlierExperience {
-  max-inline-size: 75ch;
 }
 
 .skills {
