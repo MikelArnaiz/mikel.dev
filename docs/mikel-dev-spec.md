@@ -167,9 +167,9 @@ Review the baseline, changes supported by the measurements and any remaining tra
 
 **Prerequisites.** The public repository and reviewed Milestone 4 checks.
 
-**Scope.** Improve the README with clean setup, checks, deployment and key architectural decisions with tradeoffs. Explain why content pages are statically generated, when ISR or SSR would be justified, the SCSS organization and the performance baseline, including how lab measurements differ from field data. Link directly to representative implemented tests, the workflow and the performance evidence. Confirm the MIT license for the code, repository topics and live site link. Add a direct link to the public repository from Home. Update the README and code links for the content pipeline in milestone 6.
+**Scope.** Make the README a concise entry point for engineers reviewing the portfolio. Summarize the stack, provide minimal local setup, and link to the live site, CI workflow and engineering documentation and review evidence. Link to implemented tests and performance evidence as they become available. Confirm the MIT license for the code, repository topics and live site link. Add a repository callout near the bottom of Home that explains what reviewers can inspect. Add the Work callout and update the README's evidence links in milestone 6.
 
-**Verification and review.** Clone the public repository without special access and follow the README to install, run, build and test. Open the documentation, test and workflow links, confirm the license and topics, and check the published CI results. Confirm credentials are absent from published files and verify the site and repository link to each other. Check the current contact and profile destinations. Review the public repository and clean-clone results.
+**Verification and review.** Clone the public repository without special access, follow the README to install and run, and reproduce the linked CI checks. Open the documentation, implemented test and workflow links, confirm the license and topics, and check the published CI results. Confirm credentials are absent from published files and verify the site and repository link to each other. Check the current contact and profile destinations. Review the public repository, Home callout and clean-clone results.
 
 #### 5b. Add metadata and improve discoverability
 

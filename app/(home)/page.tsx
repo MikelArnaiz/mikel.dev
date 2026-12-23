@@ -107,6 +107,25 @@ export default function Home() {
             </p>
           </section>
         </div>
+
+        <section
+          className={styles.repositoryCallout}
+          aria-labelledby="repository-heading"
+        >
+          <div>
+            <h2 id="repository-heading">Explore the code behind this site</h2>
+            <p>
+              MIT-licensed source code, CI checks and documented engineering
+              decisions.
+            </p>
+          </div>
+          <a
+            className={styles.secondaryLink}
+            href="https://github.com/MikelArnaiz/mikel.dev"
+          >
+            View on GitHub
+          </a>
+        </section>
       </main>
     </>
   );
