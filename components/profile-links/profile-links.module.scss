@@ -1,0 +1,40 @@
+@use "../../styles/shared" as shared;
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+  border-radius: 0.25rem;
+  color: var(--on-surface);
+  font-size: var(--control-size);
+  font-weight: 500;
+  line-height: var(--control-line);
+  text-decoration: none;
+  @include shared.interactive-transition(color);
+
+  &:hover {
+    color: var(--primary);
+  }
+}
+
+.footer .link {
+  color: var(--footer-text-muted);
+
+  &:hover {
+    color: var(--footer-primary);
+  }
+
+  &:focus-visible {
+    outline-color: var(--footer-primary);
+  }
+
+  @media (min-width: shared.$desktop-breakpoint) {
+    min-block-size: 2.75rem;
+  }
+}

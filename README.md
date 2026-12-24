@@ -38,6 +38,12 @@ npm run typecheck
 npm run build      # prerenders every page
 ```
 
+## Project structure
+
+- `app/` contains the routes, root layout, global design tokens and base styles in `globals.scss`, and page-specific SCSS modules alongside the pages they style.
+- `components/` contains one directory per component, with its named `.tsx` file and matching `.module.scss` file side by side (for example, `components/header/header.tsx` and `components/header/header.module.scss`).
+- `styles/` contains the shared Sass breakpoints and mixins in `_shared.scss` and reusable page layout classes in `layout.module.scss`.
+
 ## Git hooks
 
 [husky](https://typicode.github.io/husky/) installs three hooks when you run `npm install`:

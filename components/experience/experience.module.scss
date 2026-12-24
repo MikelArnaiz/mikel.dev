@@ -1,0 +1,41 @@
+@use "../../styles/shared" as shared;
+
+.experience {
+  display: grid;
+  gap: 2rem;
+}
+
+.job {
+  .employer {
+    color: var(--on-surface);
+    @include shared.subheading;
+  }
+
+  .title {
+    color: var(--primary);
+    font-size: var(--lead-size);
+    font-weight: 700;
+    line-height: var(--lead-compact-line);
+    text-wrap: balance;
+  }
+
+  .dates {
+    color: var(--on-surface-variant);
+    font-size: var(--control-size);
+    line-height: var(--control-line);
+    font-weight: 400;
+  }
+
+  .description,
+  .technologies {
+    margin-block-start: 0.75rem;
+  }
+
+  .achievements {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 1rem 0;
+    padding-inline-start: 1.25rem;
+    text-wrap: pretty;
+  }
+}

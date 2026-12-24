@@ -1,7 +1,11 @@
+import clsx from "clsx";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Header } from "../components/header";
-import { ProfileLinks } from "../components/profile-links";
+import { Header } from "../../components/header/header";
+import { ProfileLinks } from "../../components/profile-links/profile-links";
+import profileStyles from "../../components/profile-links/profile-links.module.scss";
+import layout from "../../styles/layout.module.scss";
+import styles from "./home.module.scss";
 
 export const metadata: Metadata = {
   title: "Mikel Arnaiz | Senior Frontend Engineer",
@@ -14,21 +18,25 @@ export default function Home() {
   return (
     <>
       <Header current="home" />
-      <main className="site-main shell" id="main-content" tabIndex={-1}>
-        <p className="intro-name">Mikel Arnaiz</p>
+      <main
+        className={clsx(layout.main, layout.shell)}
+        id="main-content"
+        tabIndex={-1}
+      >
+        <p className={styles.introName}>Mikel Arnaiz</p>
         <h1>Senior Frontend Engineer</h1>
-        <p className="intro-positioning">
+        <p className={styles.introPositioning}>
           I build fast, reliable web products with a focus on frontend
           architecture, UI details, and developer experience.
         </p>
 
-        <div className="home-actions">
-          <Link className="primary-link" href="/about">
+        <div className={styles.actions}>
+          <Link className={styles.primaryLink} href="/about">
             View CV
           </Link>
         </div>
 
-        <dl className="intro-facts">
+        <dl className={styles.introFacts}>
           <div>
             <dt>Experience</dt>
             <dd>10+ years</dd>
@@ -39,49 +47,49 @@ export default function Home() {
           </div>
           <div>
             <dt>Core stack</dt>
-            <dd className="intro-stack">
+            <dd className={styles.stack}>
               TypeScript&nbsp;· React&nbsp;· Next.js
             </dd>
           </div>
           <div>
             <dt>Profiles</dt>
-            <dd className="profile-links">
+            <dd className={profileStyles.group}>
               <ProfileLinks />
             </dd>
           </div>
         </dl>
 
-        <div className="home-description">
-          <section>
-            <h2>How I work</h2>
-            <div className="work-principles">
+        <div className={styles.sections}>
+          <section className={styles.howIWork}>
+            <h2 className={styles.heading}>How I work</h2>
+            <div className={styles.principles}>
               <div>
-                <h3>Frontend architecture</h3>
-                <p>
+                <h3 className={styles.title}>Frontend architecture</h3>
+                <p className={styles.description}>
                   I use TypeScript to make large codebases easier to understand
                   and change. I use functional patterns when they keep logic
                   small and easy to test.
                 </p>
               </div>
               <div>
-                <h3>UX precision</h3>
-                <p>
+                <h3 className={styles.title}>UX precision</h3>
+                <p className={styles.description}>
                   I work with designers to spot inconsistencies and edge cases
                   in Figma, then carry that attention to spacing, typography,
                   motion, and interactions into the browser.
                 </p>
               </div>
               <div>
-                <h3>Developer experience</h3>
-                <p>
+                <h3 className={styles.title}>Developer experience</h3>
+                <p className={styles.description}>
                   I look for friction in build times, CI pipelines, and shared
                   tooling. When the problem is still vague, I take the
                   initiative to pin it down and make an improvement.
                 </p>
               </div>
               <div>
-                <h3>Communication</h3>
-                <p>
+                <h3 className={styles.title}>Communication</h3>
+                <p className={styles.description}>
                   On remote teams, I share context and decisions with design,
                   product, and engineering through docs, Slack, and written
                   proposals. I switch to a quick call when it helps us make a
@@ -91,9 +99,9 @@ export default function Home() {
             </div>
           </section>
 
-          <section>
-            <h2>Collaboration</h2>
-            <p>
+          <section className={styles.collaboration}>
+            <h2 className={styles.heading}>Collaboration</h2>
+            <p className={styles.description}>
               I’m looking to work with teams that value sound engineering and
               thoughtful user experiences.
             </p>

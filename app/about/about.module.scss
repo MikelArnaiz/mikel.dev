@@ -1,0 +1,100 @@
+@use "../../styles/shared" as shared;
+
+@media (prefers-color-scheme: dark) {
+  :global(body):has(.main) {
+    color-scheme: dark;
+    --surface: var(--footer-surface);
+    --surface-container-low: #181c1c;
+    --on-surface: var(--footer-text);
+    --on-surface-variant: var(--footer-text-muted);
+    --primary: var(--footer-primary);
+    --on-primary: var(--footer-on-primary);
+    --primary-hover: #a3faef;
+    --outline-variant: var(--footer-outline);
+  }
+}
+
+.main {
+  --shell-max-inline-size: calc(var(--reading-width) + 2 * var(--gutter));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 2rem;
+}
+
+.role {
+  @include shared.subheading;
+  font-weight: 700;
+}
+
+.location {
+  color: var(--on-surface-variant);
+  font-size: var(--control-size);
+  line-height: var(--control-line);
+  font-weight: 400;
+}
+
+.location {
+  margin-block-start: 0.25rem;
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin-block-start: 1rem;
+  color: var(--primary);
+  font-size: var(--control-size);
+  line-height: var(--control-line);
+  font-weight: 500;
+  text-underline-offset: 0.25em;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block-start: 2rem;
+  border-block-start: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+
+  .heading {
+    @include shared.section-heading;
+    color: var(--primary);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+.summary {
+  display: grid;
+  gap: 1em;
+  font-size: var(--lead-size);
+  line-height: var(--lead-line);
+}
+
+.skills {
+  display: grid;
+  gap: 0.75rem;
+  text-wrap: pretty;
+
+  dt,
+  dd {
+    display: inline;
+  }
+
+  dt {
+    color: var(--on-surface);
+    font-weight: 700;
+  }
+}
+
+.earlierExperience {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 0;
+  padding-inline-start: 1.25rem;
+  text-wrap: pretty;
+}
