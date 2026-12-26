@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ButtonAnchor, ButtonLink } from "../../components/button/button";
 import { Header } from "../../components/header/header";
 import { ProfileLinks } from "../../components/profile-links/profile-links";
 import profileStyles from "../../components/profile-links/profile-links.module.scss";
@@ -31,9 +31,7 @@ export default function Home() {
         </p>
 
         <div className={styles.actions}>
-          <Link className={styles.primaryLink} href="/about">
-            View CV
-          </Link>
+          <ButtonLink href="/about">View CV</ButtonLink>
         </div>
 
         <dl className={styles.introFacts}>
@@ -119,12 +117,12 @@ export default function Home() {
               decisions.
             </p>
           </div>
-          <a
-            className={styles.secondaryLink}
+          <ButtonAnchor
+            variant="secondary"
             href="https://github.com/MikelArnaiz/mikel.dev"
           >
             View on GitHub
-          </a>
+          </ButtonAnchor>
         </section>
       </main>
     </>
