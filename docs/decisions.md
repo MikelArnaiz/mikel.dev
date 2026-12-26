@@ -118,3 +118,26 @@ Verified the component directory follow-up on 2026-12-23 with Node `24.24.0`. Li
 After applying the typography scale, lint, formatting, the production build and all 12 Playwright checks passed again. Additional Chromium checks confirmed the rendered heading and prose sizes, reading widths, zero horizontal overflow and zero axe violations at 320px, 390px, 768px and 1280px, plus 384px and 640px (the effective viewport widths at 200% zoom from 768px and 1280px). Both light and dark preferences were checked. Reviewed screenshots of Home and About at 390px and 1280px.
 
 After sharing the type scale across Home and About, lint, formatting, the production build and all 12 Playwright checks passed again. Chromium verified role sizes, overflow and axe accessibility across all 24 route, viewport and color-scheme combinations. Reviewed both pages at 320px, 390px, 768px and 1280px and confirmed the existing reading widths.
+
+## 5a · Improve repository credibility and documentation
+
+**Implementation commit** `2622c85b04f0d4264dd43fddbd1b6f817be30058` · [Checkpoint 5a](mikel-dev-spec.md#5a-improve-repository-credibility-and-documentation)
+
+- Opted for a concise [README](../README.md) focused on the live site, CI, engineering quality and minimal setup. The [brief](mikel-dev-brief.md) and [spec](mikel-dev-spec.md) reflect this scope.
+- Place the repository callout after Collaboration on [Home](<../app/(home)/page.tsx>), before the footer. This gives reviewers concrete supporting evidence after **How I work**, while the opening action leads to the CV and the About page stays focused on career history. Use the existing Direction D panel style and secondary link treatment in the [Home SCSS module](<../app/(home)/home.module.scss>), following the refactor in checkpoint 4c. The Work index will include its own repository callout when published.
+- Link to the implemented CI and browser checks, and record manual verification evidence. Link to the performance review when checkpoint 4d lands.
+
+### 5a verification
+
+Verified on 2026-12-23 with Node `24.24.0` and npm `11.21.3` on macOS, using a fresh local clone of `main` (`a7ecc37f2577e3168241e6a0099644df1d6248c8`) with the checkpoint changes applied.
+
+- `npm ci`, `npm run lint`, `npm run format:check`, `npm run typecheck` and `npm run build` passed. npm reported existing peer dependency and install-script allowlist warnings. Next.js reported `/` and `/about` as statically prerendered pages. Both responded with HTTP 200 in the development and production servers.
+- The Home repository callout appeared in the initial HTML, with the CV as the sole hero action. With JavaScript disabled, Chromium at 320px, 390px, 768px and 1280px confirmed that the callout stacks on mobile and aligns the link beside its text on desktop. The 44px-tall link was keyboard reachable with a 2px focus ring and had the expected hover and reduced-motion states, with no horizontal overflow and working CV navigation. Axe reported zero WCAG 2.0/2.1 A/AA violations on Home and About at 390px and 1280px.
+- README file and section links resolved locally. [The baseline CI run on `main`](https://github.com/MikelArnaiz/mikel.dev/actions/runs/51176112454) completed successfully. Gitleaks detected no credentials in the 37 commits reachable from the local `origin` remote-tracking branches or in the checkpoint changes.
+- Home and About on [mikel.dev](https://mikel.dev) returned HTTP 200 from Vercel. Their contact links point to `hi@mikel.dev`, and the domain has MX records. Mail delivery has not been tested. The GitHub profile returned HTTP 200. LinkedIn returned HTTP 999 for the localized and canonical profile URLs, preventing automated confirmation of the destination.
+- [LICENSE](../LICENSE) contains the MIT grant for the code and reserves rights to the written content. GitHub classifies the combined license file as `Other`.
+- Reverified on 2026-12-24 after rebasing onto `main` (`5b572bd`), which includes the browser checks and SCSS modules. From a clean clone, installation, lint, formatting, type checking and the production build passed, along with all 12 Playwright checks. Additional Chromium checks at 320px, 390px, 768px and 1280px confirmed the repository destination, callout layout, keyboard focus, hover, reduced-motion behavior and absence of horizontal overflow with JavaScript disabled.
+
+### Pending public repository review
+
+The [repository](https://github.com/MikelArnaiz/mikel.dev) remains private pending review. Before publication, update its topics and homepage to `https://mikel.dev`, then verify anonymous access, the live repository link and CI results.

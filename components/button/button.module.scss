@@ -1,0 +1,45 @@
+@use "../../styles/shared" as shared;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-inline: var(--gutter);
+  border: 0;
+  border-radius: 0.375rem;
+  font-family: inherit;
+  font-size: var(--control-size);
+  line-height: var(--control-line);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  @include shared.interactive-transition(background-color);
+
+  &:hover:not(:disabled) {
+    background: var(--primary-hover);
+  }
+}
+
+.secondary {
+  border: 1px solid var(--outline-variant);
+  background: var(--surface);
+  color: var(--primary);
+  @include shared.interactive-transition(border-color);
+
+  &:hover:not(:disabled) {
+    border-color: var(--primary);
+  }
+}

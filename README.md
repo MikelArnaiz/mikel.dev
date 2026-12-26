@@ -1,59 +1,45 @@
 # mikel.dev
 
-Source for [mikel.dev](https://mikel.dev), the portfolio of Mikel Arnaiz, Senior Frontend Engineer.
+[![CI](https://github.com/MikelArnaiz/mikel.dev/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MikelArnaiz/mikel.dev/actions/workflows/ci.yml)
 
-The site is statically generated with the Next.js App Router, strict TypeScript and local SCSS. It loads no web fonts and no client-side analytics.
+The portfolio of Mikel Arnaiz, Senior Frontend Engineer.
 
-## How this project is run
+[Visit mikel.dev](https://mikel.dev) · [About & CV](https://mikel.dev/about)
 
-Work moves through written documents, one reviewable step at a time:
+Built with Next.js, React, strict TypeScript and SCSS. Pages are prerendered at build time. The site uses system fonts and loads no client-side analytics.
 
-1. **[Brief](docs/mikel-dev-brief.md)**: goals, audiences and launch scope.
-2. **[Spec](docs/mikel-dev-spec.md)**: page requirements and milestones, each split into checkpoints with their own scope and verification steps.
-3. **[Design system](docs/DESIGN.md)**: Direction D, the design direction I chose from mockups made in Google's Stitch, written up as color, type, spacing, responsive and focus rules.
-4. **[Decisions log](docs/decisions.md)**: what each checkpoint implemented, where it adapted the design, scope changes, and the evidence each one was verified with.
+## Engineering quality
 
-I implement each checkpoint with an AI coding agent, then review it against the spec's verification steps before the next checkpoint starts.
+- [Continuous integration](.github/workflows/ci.yml) runs ESLint, Prettier, type checking, production builds and browser tests on pull requests and `main`.
+- [Browser tests](tests/browser) cover navigation, keyboard focus, internal links, responsive layout and accessibility. See the [review evidence](docs/decisions.md#5a-verification) for additional manual checks.
+- [Git conventions](AGENTS.md#git-conventions) are enforced through version-controlled hooks for formatting, commit messages and branch names.
 
-## Status
+## How I work
 
-| Milestone                               | Status  |
-| --------------------------------------- | ------- |
-| 1. Live homepage                        | Done    |
-| 2. About and HTML CV                    | Done    |
-| 3. Code formatting (Prettier)           | Done    |
-| 4. Engineering quality and architecture | Planned |
-| 5. Credibility and discoverability      | Planned |
-| 6. Selected work                        | Planned |
-| 7. Interaction polish                   | Planned |
+I use a spec-driven workflow with AI coding agents, reviewing changes against written acceptance criteria and recording the verification evidence.
 
-## Run it locally
+- [Project brief](docs/mikel-dev-brief.md) — Goals, audiences and scope.
+- [Implementation spec](docs/mikel-dev-spec.md) — Requirements and acceptance criteria.
+- [Design system](docs/DESIGN.md) — Typography, color, layout and interaction rules.
+- [Decisions log](docs/decisions.md) — Implementation decisions and review evidence.
 
-Requires Node `24.24.0` (see [`.nvmrc`](.nvmrc)) and npm.
+## Local development
+
+Use Node `24.24.0` as specified in [`.nvmrc`](.nvmrc).
 
 ```sh
 npm ci
-npm run dev        # http://localhost:3000
-npm run typecheck
-npm run build      # prerenders every page
+npm run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Project structure
 
-- `app/` contains the routes, root layout, global design tokens and base styles in `globals.scss`, and page-specific SCSS modules alongside the pages they style.
-- `components/` contains one directory per component, with its named `.tsx` file and matching `.module.scss` file side by side (for example, `components/header/header.tsx` and `components/header/header.module.scss`).
-- `styles/` contains the shared Sass breakpoints and mixins in `_shared.scss` and reusable page layout classes in `layout.module.scss`.
-
-## Git hooks
-
-[husky](https://typicode.github.io/husky/) installs three hooks when you run `npm install`:
-
-- **[pre-commit](.husky/pre-commit)** runs [lint-staged](https://github.com/lint-staged/lint-staged), which formats the staged files with Prettier.
-- **[commit-msg](.husky/commit-msg)** runs [commitlint](https://commitlint.js.org), which rejects messages that don't follow [Conventional Commits](https://www.conventionalcommits.org).
-- **[pre-push](.husky/pre-push)** refuses to push commits whose author or committer email isn't my GitHub noreply address, and branches whose name doesn't follow [Conventional Branch](https://conventionalbranch.org), such as `feature/about-page`.
-
-[AGENTS.md](AGENTS.md#git-conventions) spells out the conventions for coding agents.
+- [`app/`](app) — Routes, page styles and global design tokens.
+- [`components/`](components) — Shared UI with colocated SCSS modules.
+- [`styles/`](styles) — Shared layout, Sass breakpoints and mixins.
 
 ## License
 
-The code is [MIT](LICENSE). The written content, including the CV and case studies, is © Mikel Arnaiz and not covered by the MIT license.
+Source code is licensed under [MIT](LICENSE). Written content, including the CV and case studies, is © Mikel Arnaiz. All rights reserved.

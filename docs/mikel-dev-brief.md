@@ -38,7 +38,7 @@ Other candidates are tracing Next.js hydration errors with Sentry and evaluating
 - **Architecture.** Next.js App Router, statically generated content, strict TypeScript, shared design tokens, colocated SCSS modules and MDX with validation for published cases.
 - **Quality.** Use responsive, accessible interfaces, reproducible builds and lightweight automated checks. Review performance manually, document browser compatibility and meaningful optimizations, and keep the site lightweight.
 - **Discoverability.** Serve the portfolio over HTTPS with descriptive page metadata, social previews and indexing assets.
-- **Repository.** Keep the code public under the MIT license. Document setup, deployment, tests, architectural decisions and their tradeoffs. Give reviewers direct links to supporting code and checks.
+- **Repository.** Keep the code public under the MIT license. Give reviewers a concise introduction, a way to run the site locally, and direct links to the implementation, quality checks and documented decisions.
 
 ## Iteration 2 — nice to have for stronger evidence
 

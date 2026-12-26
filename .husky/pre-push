@@ -1,6 +1,6 @@
 #!/bin/sh
 # Refuse to push:
-# - commits whose author or committer email isn't the allowed one;
+# - unpublished commits whose author or committer email isn't the allowed one;
 # - branches whose name doesn't follow Conventional Branch
 #   1.1.0 (https://conventionalbranch.org), for example feature/about-page.
 #   Trunk branches (main, master, develop) take no prefix.
@@ -41,7 +41,8 @@ while read -r local_ref local_sha remote_ref remote_sha; do
 		# New remote branch: check every commit the remote doesn't have yet.
 		range="$local_sha --not --remotes=$remote"
 	else
-		range="$remote_sha..$local_sha"
+		# Rebases can include commits already published on another remote branch.
+		range="$remote_sha..$local_sha --not --remotes=$remote"
 	fi
 
 	# shellcheck disable=SC2086 # $range holds several rev-list arguments.
