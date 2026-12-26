@@ -4,17 +4,21 @@ import { ButtonAnchor, ButtonLink } from "../../components/button/button";
 import { Header } from "../../components/header/header";
 import { ProfileLinks } from "../../components/profile-links/profile-links";
 import profileStyles from "../../components/profile-links/profile-links.module.scss";
+import { homeCopy, siteLocale } from "../../constants/site";
 import layout from "../../styles/layout.module.scss";
 import styles from "./home.module.scss";
 
 export const metadata: Metadata = {
-  title: "Mikel Arnaiz | Senior Frontend Engineer",
-  description:
-    "Mikel Arnaiz is a Senior Frontend Engineer based in Spain with 10+ years of experience building web products with TypeScript, React, and Next.js.",
-  alternates: { canonical: "https://mikel.dev/" },
+  title: `Mikel Arnaiz | ${homeCopy.title}`,
+  description: homeCopy.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "mikel.dev",
+    locale: siteLocale,
+    url: "/",
+  },
 };
-
-const SHOW_REPOSITORY_CALLOUT = false;
 
 export default function Home() {
   return (
@@ -26,11 +30,8 @@ export default function Home() {
         tabIndex={-1}
       >
         <p className={styles.introName}>Mikel Arnaiz</p>
-        <h1>Senior Frontend Engineer</h1>
-        <p className={styles.introPositioning}>
-          I build fast, reliable web products with a focus on frontend
-          architecture, UI details, and developer experience.
-        </p>
+        <h1>{homeCopy.title}</h1>
+        <p className={styles.introPositioning}>{homeCopy.positioning}</p>
 
         <div className={styles.actions}>
           <ButtonLink href="/about">View CV</ButtonLink>
@@ -108,26 +109,24 @@ export default function Home() {
           </section>
         </div>
 
-        {SHOW_REPOSITORY_CALLOUT && (
-          <section
-            className={styles.repositoryCallout}
-            aria-labelledby="repository-heading"
+        <section
+          className={styles.repositoryCallout}
+          aria-labelledby="repository-heading"
+        >
+          <div>
+            <h2 id="repository-heading">Explore the code behind this site</h2>
+            <p>
+              MIT-licensed source code, CI checks and documented engineering
+              decisions.
+            </p>
+          </div>
+          <ButtonAnchor
+            variant="secondary"
+            href="https://github.com/MikelArnaiz/mikel.dev"
           >
-            <div>
-              <h2 id="repository-heading">Explore the code behind this site</h2>
-              <p>
-                MIT-licensed source code, CI checks and documented engineering
-                decisions.
-              </p>
-            </div>
-            <ButtonAnchor
-              variant="secondary"
-              href="https://github.com/MikelArnaiz/mikel.dev"
-            >
-              View on GitHub
-            </ButtonAnchor>
-          </section>
-        )}
+            View on GitHub
+          </ButtonAnchor>
+        </section>
       </main>
     </>
   );
