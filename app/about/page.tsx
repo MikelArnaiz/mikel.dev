@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import { Experience } from "../../components/experience/experience";
 import { Header } from "../../components/header/header";
+import { aboutCopy, siteLocale } from "../../constants/site";
 import layout from "../../styles/layout.module.scss";
 import styles from "./about.module.scss";
 import {
@@ -14,10 +15,15 @@ import {
 } from "./cv";
 
 export const metadata: Metadata = {
-  title: "About & CV | Mikel Arnaiz",
-  description:
-    "About Mikel Arnaiz, a Senior Frontend Engineer based in Spain with 10+ years of experience in frontend engineering.",
-  alternates: { canonical: "https://mikel.dev/about" },
+  title: `${aboutCopy.title} | Mikel Arnaiz`,
+  description: aboutCopy.description,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    siteName: "mikel.dev",
+    locale: siteLocale,
+    url: "/about",
+  },
   // The About copy is awaiting approval for publication.
   robots: { index: false },
 };

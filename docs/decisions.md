@@ -141,3 +141,23 @@ Verified on 2026-12-23 with Node `24.24.0` and npm `11.21.3` on macOS, using a f
 ### Pending public repository review
 
 The [repository](https://github.com/MikelArnaiz/mikel.dev) remains private pending review. Before publication, update its topics and homepage to `https://mikel.dev`, then verify anonymous access, the live repository link and CI results.
+
+## 5b · Add metadata and improve discoverability
+
+**Implementation commit** `21ad327d93a4a04685eec563634291503bcd11e5` · [Checkpoint 5b](mikel-dev-spec.md#5b-add-metadata-and-improve-discoverability)
+
+- Use a shared canonical origin in the [root layout](../app/layout.tsx) and centralize the Home and About copy and social image alt text in [site constants](../constants/site.ts). Use a concise version of the Home positioning text in its social card, and retain distinct page metadata and large-image Twitter cards.
+- Use British English for the public copy, the HTML document language (`en-GB`) and Open Graph locale (`en_GB`).
+- Restore the Home repository callout and confirm its GitHub link appears in the prerendered HTML.
+- Generate distinct 1200 × 630 PNG social cards at build time using Next.js `ImageResponse` and a [shared layout](../app/social-card.tsx) based on Direction D's light palette, teal accent and inverted footer. Use Mikel's adaptive [typographic SVG favicon](../app/icon.svg) and echo its mint-teal dot in the footer wordmark.
+- Allow crawling through [robots.txt](../app/robots.ts), including access to the About page so crawlers can read its existing `noindex` directive. List only `https://mikel.dev/` in the [sitemap](../app/sitemap.ts) while the About copy awaits approval for indexing. Extend the sitemap and page metadata when Work is published in 6e.
+
+### Review evidence
+
+Verified locally on 2026-12-26 with Node `24.24.0` and npm `11.21.3` on macOS.
+
+- Lint, formatting, type checking and the production build passed. Next.js prerendered both pages, both social images, the favicon, robots.txt and sitemap.xml.
+- All 16 Playwright checks passed across desktop and mobile, including the [metadata checks](../tests/browser/metadata.spec.ts) with JavaScript disabled. They verified absolute canonical and social URLs, distinct page metadata and PNG images, image dimensions, Twitter card metadata, favicon responses and consistency between the sitemap and the About indexing policy.
+- Inspected both generated PNGs visually. The social cards render at 1200 × 630 and weigh approximately 48 KB (Home) and 45 KB (About). Verified that the prerendered 658-byte SVG favicon matches the supplied asset exactly.
+
+Production verification of the deployed metadata, social previews, sitemap and robots.txt is pending deployment of this checkpoint. Approval of the About copy is pending before enabling its indexing and adding its canonical URL to the sitemap.

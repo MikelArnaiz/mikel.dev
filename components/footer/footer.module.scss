@@ -45,6 +45,10 @@
   line-height: 1.136;
   letter-spacing: -0.046875rem;
 
+  .dot {
+    color: var(--footer-primary);
+  }
+
   @media (min-width: shared.$desktop-breakpoint) {
     margin-block-start: 2rem;
     padding-block-start: 1.5rem;

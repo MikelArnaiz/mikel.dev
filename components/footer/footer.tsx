@@ -24,7 +24,9 @@ export function Footer() {
             <ProfileLinks />
           </nav>
         </div>
-        <p className={styles.wordmark}>mikel.dev</p>
+        <p className={styles.wordmark}>
+          mikel<span className={styles.dot}>.</span>dev
+        </p>
       </div>
     </footer>
   );

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #101414; }
+    .letter { fill: #FFFFFF; }
+    .dot { fill: #80D5CB; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #FCFCFD; }
+      .letter { fill: #101414; }
+      .dot { fill: #005C55; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="7"/>
+  <path class="letter" d="M5.5 22V11.2h3.1v1.7c.7-1.2 1.8-1.9 3.3-1.9 1.5 0 2.6.7 3.2 2 .8-1.3 2-2 3.5-2 2.4 0 3.9 1.6 3.9 4.4V22h-3.2v-5.9c0-1.5-.7-2.3-1.9-2.3-1.2 0-2 .9-2 2.4V22h-3.1v-5.9c0-1.5-.7-2.3-1.9-2.3-1.2 0-2 .9-2 2.4V22H5.5z"/>
+  <circle class="dot" cx="25.5" cy="20.2" r="2.1"/>
+</svg>
