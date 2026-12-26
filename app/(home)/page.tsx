@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://mikel.dev/" },
 };
 
+const SHOW_REPOSITORY_CALLOUT = false;
+
 export default function Home() {
   return (
     <>
@@ -106,24 +108,26 @@ export default function Home() {
           </section>
         </div>
 
-        <section
-          className={styles.repositoryCallout}
-          aria-labelledby="repository-heading"
-        >
-          <div>
-            <h2 id="repository-heading">Explore the code behind this site</h2>
-            <p>
-              MIT-licensed source code, CI checks and documented engineering
-              decisions.
-            </p>
-          </div>
-          <ButtonAnchor
-            variant="secondary"
-            href="https://github.com/MikelArnaiz/mikel.dev"
+        {SHOW_REPOSITORY_CALLOUT && (
+          <section
+            className={styles.repositoryCallout}
+            aria-labelledby="repository-heading"
           >
-            View on GitHub
-          </ButtonAnchor>
-        </section>
+            <div>
+              <h2 id="repository-heading">Explore the code behind this site</h2>
+              <p>
+                MIT-licensed source code, CI checks and documented engineering
+                decisions.
+              </p>
+            </div>
+            <ButtonAnchor
+              variant="secondary"
+              href="https://github.com/MikelArnaiz/mikel.dev"
+            >
+              View on GitHub
+            </ButtonAnchor>
+          </section>
+        )}
       </main>
     </>
   );
