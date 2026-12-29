@@ -40,7 +40,7 @@ export const introduction = {
 };
 
 export const summary = [
-  "I'm a Senior Frontend Engineer with 10+ years of experience building consumer-facing web products and online marketplaces, working mainly in TypeScript, React and Next.js.",
+  "I'm a Senior Frontend Engineer with 10+ years of experience building consumer-facing web products in TypeScript, React and Next.js, most recently B2C marketplaces: event ticketing and discovery at Fever, and online auctions at Catawiki.",
   "I own customer-facing features from spec to production, improve performance, and build shared tooling and monorepos. I work with AI agents through spec-driven workflows, one verified milestone at a time.",
   "I'm looking for Senior Frontend or frontend-focused Full-Stack roles where I can stay hands-on, help shape what we build and why, and have an impact beyond my immediate team.",
 ];
@@ -92,23 +92,27 @@ export const professionalExperience: readonly Role[] = [
     achievements: [
       {
         label: "Bundle upsell ported to partner sites",
-        text: "Moved it from Astro to Angular through spec-driven development in Cursor: a 1,135-line spec, 8 work packages and 26 PRs, live by default 38 days after the first merge.",
+        text: "Moved it from Astro to Angular through spec-driven development in Cursor: a 1,135-line spec, 8 work packages and 26 PRs, shipped live by default.",
       },
       {
         label: "Multi-event booking, 6,000+ transactions",
-        text: "Built the buyer-facing flow where the second event's availability depends on the first selection; one partner's tour-and-tasting bundle alone drove 6,000+ transactions by October 2026.",
+        text: "Built the buyer-facing flow where the second event's availability depends on the first selection; one partner's tour-and-tasting bundle alone drove 6,000+ transactions.",
       },
       {
         label: "Booking pages ~2s sooner in the iOS app",
-        text: "Investigated slow loads in the app's webviews and proposed a readiness signal from the page to the app, building the Angular side; with the iOS team's change, pages appeared about 2s sooner on average over 5,081 production loads.",
+        text: "Investigated slow loads in the app's webviews and proposed a readiness signal from the page to the app, building the web side; with the iOS team's change, pages appeared about 2s sooner on average over 5,081 production loads.",
       },
       {
         label: "Google Maps requests roughly halved",
         text: "Loaded the Maps SDK only as users neared the map, showing a server-rendered static map until then.",
       },
       {
-        label: "Lighthouse in CI",
-        text: "Added Lighthouse CI to the Jenkins pipeline with performance budgets and PR comments, then a reusable step auditing only the affected apps; ESLint's errors-only mode cut CI lint logs from about 1,547 lines to 55.",
+        label: "331 KB off every server-rendered page",
+        text: "Moved Angular translation catalogues out of the server-rendered HTML into CDN-cached JSON files, loaded before hydration, so browsers can reuse them across page loads.",
+      },
+      {
+        label: "Performance feedback on every PR",
+        text: "Designed and built Lighthouse CI in Jenkins for the Marketplace and partner-site apps: performance budgets, a TypeScript CLI posting results as PR comments, audits of only the affected apps, and 3 runs per URL averaged to tame score noise.",
       },
       {
         label: "Shared tooling",
@@ -116,7 +120,7 @@ export const professionalExperience: readonly Role[] = [
       },
       {
         label: "Python and Django through AI agents",
-        text: "Shipped Python and Django changes through a spec-driven, AI-assisted workflow, reviewed with backend engineers: 10 merged PRs in 3 repositories, including the API field the multi-event booking needed.",
+        text: "Shipped Python and Django changes through a spec-driven, AI-assisted workflow, reviewed with backend engineers, including the API field the multi-event booking needed.",
       },
     ],
     technologies:
@@ -141,11 +145,11 @@ export const professionalExperience: readonly Role[] = [
       },
       {
         label: "Monorepo: 21 repositories to 12",
-        text: "Led the investigation and Turborepo proof of concept behind the Web Guild's monorepo; co-owned the shared SDK used by 16 frontend services and built its Changesets release and PR-preview workflows.",
+        text: "Led the investigation and Turborepo proof of concept behind the Web Guild's monorepo; co-owned the shared SDK used by 16 frontend services and built its Changesets releases, plus preview releases from a pull-request comment.",
       },
       {
         label: "Docker build step 53% faster",
-        text: "Led Turbopack adoption for Next.js apps: the cw-pages Docker build step went from 2m 01s to 57s.",
+        text: "Led Turbopack adoption for Next.js apps, starting with a pilot on a smaller Next.js service: its Docker build step went from 2m 01s to 57s.",
       },
       {
         label: "Hydration errors made traceable",
@@ -153,11 +157,11 @@ export const professionalExperience: readonly Role[] = [
       },
       {
         label: "Experiments and testing",
-        text: "Built buyer-facing A/B tests in React, HTML and CSS, including sticky filters, grids of up to 6 columns at new large-screen breakpoints and a redesigned seller section, each kept as the default; proposed Playwright, adopted by the Web Guild over Cypress, then by the QA team.",
+        text: "Built buyer-facing A/B tests in React, HTML and CSS (SCSS Modules), including sticky filters, grids of up to 6 columns at new large-screen breakpoints and a redesigned seller section, each kept as the default; proposed Playwright for integration testing, adopted by the Web Guild over Cypress, then by the QA team for end-to-end tests.",
       },
       {
         label: "Hiring and mentoring",
-        text: "Interviewed 20+ frontend candidates and informally mentored a senior colleague through advanced TypeScript: generics, mapped types and type inference.",
+        text: "Interviewed 20+ frontend candidates and informally mentored a senior colleague through advanced TypeScript, such as generics, mapped types and type inference.",
       },
     ],
     technologies:
@@ -235,7 +239,7 @@ export const professionalExperience: readonly Role[] = [
       "Digital marketing agency. I led web and mobile development, shipping 10+ client projects from architecture to app-store release, and owned AngularJS and Ionic frontends, Node.js APIs and servers.",
     achievements: [
       {
-        label: "Randstad and Tempo-Team video CV apps",
+        label: "Randstad Wie Je Bent and Tempo-Team Red App",
         text: "Hybrid apps where candidates recorded answers, stitched into one video with FFmpeg.",
       },
       {
@@ -248,7 +252,7 @@ export const professionalExperience: readonly Role[] = [
       },
       {
         label: "PepsiCo's Quaker Ontbijtchecker",
-        text: "An AngularJS web app comparing the nutritional values of breakfasts; I built the frontend.",
+        text: "A mobile-first AngularJS web app where visitors built a breakfast and compared its fat, sugar, fibre and calories with another, with a quiz and animated graphs; I built the frontend.",
       },
       {
         label: "Subaru XV Concept",
